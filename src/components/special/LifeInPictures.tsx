@@ -231,12 +231,6 @@ export function LifeInPictures() {
         <blockquote className="mt-8 font-serif text-[1.8rem] italic leading-snug text-white sm:text-[2.2rem]">“{closingQuote.text}”</blockquote>
         <figcaption className="caps mt-5 text-[0.9rem] tracking-[0.22em] text-gold-light">— {closingQuote.cite}</figcaption>
       </figure>
-
-      <p className="mt-10 text-center">
-        <Link href="/bhagavan/timeline" className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-forest/30 px-6 font-semibold text-forest-deep hover:border-forest hover:bg-mist">
-          See the detailed year-by-year timeline <ArrowRight aria-hidden className="h-4 w-4" />
-        </Link>
-      </p>
     </div>
   );
 }

@@ -108,7 +108,13 @@ export default function Home() {
 
       {/* ── Life of Bhagavan ─────────────────────────────────────────── */}
       <LifeRail
-        pages={bhagavan.pages.slice(1).filter((p) => p.href !== "/bhagavan/life-in-pictures").map((p) => ({ ...p, image: firstImage(p.href) ?? "/media/portraits/ramana-seated.jpg" }))}
+        pages={bhagavan.pages.slice(1).map((p) => ({
+          ...p,
+          image:
+            p.href === "/bhagavan/life-in-pictures"
+              ? "/media/site/photoset/Sri-Ramana-Maharshi-Photo-Galleries/CAV_32_33_ac_from-glass-plate_sitting-on-stone-at-mango-tree-cave_first-photo.jpg"
+              : (firstImage(p.href) ?? "/media/portraits/ramana-seated.jpg"),
+        }))}
       />
 
       {/* ── Teaching ─────────────────────────────────────────────────── */}

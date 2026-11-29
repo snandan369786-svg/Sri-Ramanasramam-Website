@@ -36,8 +36,7 @@ export const sections: NavSection[] = [
       { title: "Journey Home", href: "/bhagavan/journey-home", blurb: "From Madurai to Arunachala, August 1896", from: ["/Bhagavan/journey-home"] },
       { title: "At Arunachala", href: "/bhagavan/at-arunachala", blurb: "The temple, the caves and Skandashram", from: ["/Bhagavan/at-arunachala"] },
       { title: "Ramanasramam", href: "/bhagavan/ramanasramam", blurb: "How the Ashram grew around his presence", from: ["/Bhagavan/ramanasramam"] },
-      { title: "Life in Pictures", href: "/bhagavan/life-in-pictures", blurb: "A pictorial timeline of his life, 1879–1950" },
-      { title: "Timeline", href: "/bhagavan/timeline", blurb: "Year by year, 1879–1950", from: ["/Bhagavan/sri-ramana-maharshi-timeline"] },
+      { title: "Life in Pictures", href: "/bhagavan/life-in-pictures", blurb: "A pictorial timeline of his life, 1879–1950", from: ["/Bhagavan/sri-ramana-maharshi-timeline"] },
     ],
   },
   {

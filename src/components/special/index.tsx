@@ -10,7 +10,6 @@ import { Festivals } from "./Festivals";
 import { Gallery } from "./Gallery";
 import { PhotosIndex } from "./PhotosIndex";
 import { DailySchedule } from "./Schedule";
-import { Timeline } from "./Timeline";
 
 type Special = { Component: (props: { page: Page }) => React.ReactNode; wide?: boolean };
 
@@ -47,7 +46,6 @@ function AudioCollection({ page }: { page: Page }) {
 }
 
 export const special: Record<string, Special> = {
-  "/bhagavan/timeline": { Component: Timeline },
   "/satsangh/centres": { Component: Centres, wide: true },
   "/resources/audio": { Component: AudioIndex, wide: true },
   "/resources/photos": { Component: PhotosIndex, wide: true },

@@ -1,6 +1,6 @@
 /**
  * LIFE IN PICTURES — a pictorial timeline of Bhagavan's life.
- * Every fact here comes from the Bhagavan pages and the Timeline on this site.
+ * Every fact here comes from the Bhagavan pages of this site.
  * To change a picture, point `image` at any file in /public/media.
  */
 

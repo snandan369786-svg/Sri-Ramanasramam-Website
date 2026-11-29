@@ -322,6 +322,9 @@ def convert(page):
             break
     return title, out
 
+# Routes built by hand in src/app (never generated from old pages)
+HANDWRITTEN = {"/bhagavan/life-in-pictures"}
+
 pages = {}
 for f in sorted(os.listdir(EXTRACT)):
     if not f.endswith(".json"):
@@ -332,6 +335,8 @@ for f in sorted(os.listdir(EXTRACT)):
     if not new:
         print("skip (no route):", old)
         continue
+    if new in HANDWRITTEN:
+        continue  # hand-built page in src/app; the old address redirects there
     title, blocks = convert(data)
     if new in pages:
         print("dup", new, old)
