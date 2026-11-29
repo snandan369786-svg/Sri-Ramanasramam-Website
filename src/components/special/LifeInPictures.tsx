@@ -112,7 +112,7 @@ export function LifeInPictures() {
       <div className="mt-14 grid gap-16 lg:grid-cols-12 lg:gap-20">
         {/* Large screens: the photograph that follows the story */}
         <div className="hidden lg:col-span-5 lg:block">
-          <figure className="sticky top-[168px] xl:top-[208px]">
+          <figure className="sticky top-[200px] xl:top-[208px]">
             <div className="rounded-[1.75rem] bg-gradient-to-br from-gold-light via-gold to-gold-ink p-[3px] shadow-[0_40px_70px_-40px_rgba(18,58,39,0.75)]">
               <div className="relative aspect-[4/5] max-h-[calc(100vh-17rem)] w-full overflow-hidden rounded-[1.6rem] bg-forest-deep">
                 {moments.map((m, i) => (

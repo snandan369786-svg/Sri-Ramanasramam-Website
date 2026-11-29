@@ -35,14 +35,14 @@ html[data-text="larger"] {
   font-size: 128%;
 }
 
-/* With bigger text the full menu bar needs more room: use the Menu button
-   until the screen is very wide. (Unlayered, so it overrides utilities.) */
+/* With bigger text the wide header needs more room: use the compact header
+   (centred logo + tab bar) until the screen is very wide. */
 @media (max-width: 1535.98px) {
-  html[data-text] .nav-desktop {
+  html[data-text] .header-wide {
     display: none;
   }
-  html[data-text] .brand-compact {
-    display: flex;
+  html[data-text] .header-compact {
+    display: block;
   }
 }
 
@@ -79,7 +79,7 @@ html[data-contrast="high"] footer a {
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 8.5rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -365,4 +365,12 @@ html[data-motion="reduce"] [data-reveal] {
   .moment {
     min-height: 26rem;
   }
+}
+
+/* Horizontal tab bar: scrollable, without a visible scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

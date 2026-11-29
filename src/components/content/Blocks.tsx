@@ -51,33 +51,142 @@ export function SmartLink({
   );
 }
 
-/** Render text, turning the first occurrence of each link's text into a link */
-export function Linked({ text, links }: { text: string; links?: InlineLink[] }) {
-  if (!links?.length) return <>{text}</>;
-  // Merge fragments that point at the same href (the old site split link text)
-  const merged: InlineLink[] = [];
-  for (const l of links) {
-    const prev = merged[merged.length - 1];
-    if (prev && prev.href === l.href && text.includes(prev.text + l.text)) prev.text += l.text;
-    else if (prev && prev.href === l.href && text.includes(`${prev.text} ${l.text}`)) prev.text += ` ${l.text}`;
-    else merged.push({ ...l });
+/* ── Inline text with links ────────────────────────────────────────────
+   The old site split many links across fragments ("P" + "hoto Galleries")
+   and printed raw web addresses. This renders them as clean, whole links. */
+
+const URL_RE = /(https?:\/\/[^\s)]+|www\.[a-z0-9-]+\.[a-z.]{2,}[^\s)]*)/gi;
+const isWordChar = (c: string | undefined) => !!c && /[\p{L}\p{N}]/u.test(c);
+
+/** A readable label for a web address */
+export function urlLabel(url: string) {
+  try {
+    const u = new URL(url.startsWith("http") ? url : `https://${url}`);
+    if (u.hostname.includes("play.google.com")) return "Google Play";
+    if (u.hostname.includes("apps.apple.com")) return "App Store";
+    if (u.hostname.includes("youtube.com")) return "YouTube";
+    if (u.hostname.includes("facebook.com")) return "Facebook";
+    return u.hostname.replace(/^www\./, "");
+  } catch {
+    return url;
   }
-  const parts: React.ReactNode[] = [];
-  let rest = text;
-  let key = 0;
-  for (const l of merged) {
-    const i = rest.indexOf(l.text);
+}
+
+/** The old site's own address is mentioned in text but must not send visitors back there */
+const isOldSiteRoot = (url: string) => /^(https?:\/\/)?(www\.)?gururamana\.org\/?$/i.test(url.replace(/[.,]$/, ""));
+
+type Span = { start: number; end: number; href: string };
+
+function findSpans(text: string, links: InlineLink[]): Span[] {
+  const spans: Span[] = [];
+  let from = 0;
+  for (const l of links) {
+    let i = text.indexOf(l.text, from);
+    if (i < 0) i = text.indexOf(l.text);
     if (i < 0) continue;
-    if (i > 0) parts.push(rest.slice(0, i));
+    spans.push({ start: i, end: i + l.text.length, href: l.href });
+    from = i + l.text.length;
+  }
+  spans.sort((a, b) => a.start - b.start);
+  // Join fragments of the same link that sit close together
+  const joined: Span[] = [];
+  for (const sp of spans) {
+    const prev = joined[joined.length - 1];
+    if (prev && prev.href === sp.href && sp.start - prev.end <= 12 && !/[.;:!?\n]/.test(text.slice(prev.end, sp.start))) {
+      prev.end = Math.max(prev.end, sp.end);
+    } else if (!prev || sp.start >= prev.end) joined.push({ ...sp });
+  }
+  // Widen each link to whole words
+  for (const sp of joined) {
+    while (sp.start > 0 && isWordChar(text[sp.start - 1]) && isWordChar(text[sp.start])) sp.start--;
+    while (sp.end < text.length && isWordChar(text[sp.end]) && isWordChar(text[sp.end - 1])) sp.end++;
+  }
+  return joined;
+}
+
+/** Plain text with raw web addresses turned into readable links */
+function AutoLinked({ text }: { text: string }) {
+  const parts = text.split(URL_RE);
+  return (
+    <>
+      {parts.map((part, i) => {
+        if (i % 2 === 0) return part;
+        const trail = part.match(/[.,;:]+$/)?.[0] ?? "";
+        const url = trail ? part.slice(0, -trail.length) : part;
+        if (isOldSiteRoot(url)) return <span key={i}>gururamana.org{trail}</span>;
+        const href = url.startsWith("http") ? url : `https://${url}`;
+        return (
+          <span key={i}>
+            <SmartLink href={href}>{urlLabel(url)}</SmartLink>
+            {trail}
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
+/** Render text with its links */
+export function Linked({ text, links, transform }: { text: string; links?: InlineLink[]; transform?: (s: string) => string }) {
+  const tf = transform ?? ((x: string) => x);
+  const spans = links?.length ? findSpans(text, links) : [];
+  const parts: React.ReactNode[] = [];
+  let pos = 0;
+  spans.forEach((sp, k) => {
+    if (sp.start > pos) parts.push(<AutoLinked key={`t${k}`} text={tf(text.slice(pos, sp.start))} />);
+    const label = text.slice(sp.start, sp.end);
+    const shown = /^(https?:\/\/|www\.)/i.test(label) ? urlLabel(label) : tf(label);
     parts.push(
-      <SmartLink key={key++} href={l.href}>
-        {l.text}
+      <SmartLink key={`l${k}`} href={sp.href}>
+        {shown}
       </SmartLink>,
     );
-    rest = rest.slice(i + l.text.length);
-  }
-  parts.push(rest);
+    pos = sp.end;
+  });
+  if (pos < text.length) parts.push(<AutoLinked key="end" text={tf(text.slice(pos))} />);
   return <>{parts}</>;
+}
+
+/* ── App store links → badges ──────────────────────────────────────────── */
+
+const STORE_RE = /(https?:\/\/(?:play\.google\.com|apps\.apple\.com)\/\S+)/g;
+
+/** Pull app-store addresses (and their "Android/iPhone App Link" labels) out of a paragraph */
+function splitStores(text: string) {
+  const stores = text.match(STORE_RE) ?? [];
+  if (!stores.length) return null;
+  const rest = text
+    .replace(STORE_RE, "")
+    .replace(/\b(android|iphone|ios)\s+app\s+link\b/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  return { rest, stores };
+}
+
+export function StoreBadges({ urls }: { urls: string[] }) {
+  return (
+    <span className="not-prose mt-3 flex flex-wrap gap-3">
+      {urls.map((u) => {
+        const apple = u.includes("apps.apple.com");
+        return (
+          <a key={u} href={u} target="_blank" rel="noopener noreferrer" className="btn inline-block rounded-lg">
+            <Image
+              src={apple ? "/media/badges/app-store.png" : "/media/badges/google-play.png"}
+              alt={apple ? "Download on the App Store (opens in a new tab)" : "Get it on Google Play (opens in a new tab)"}
+              width={168}
+              height={56}
+              className="h-14 w-auto"
+            />
+          </a>
+        );
+      })}
+    </span>
+  );
+}
+
+/** Title-case a fragment without trimming its edges (used mid-sentence) */
+function titleCaseKeepSpaces(t: string) {
+  return t.toLowerCase().replace(/(^|[\s\-–(])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
 }
 
 const SMALL = new Set(["a", "an", "and", "at", "by", "for", "in", "of", "on", "or", "the", "to", "with"]);
@@ -151,13 +260,28 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
     <div className="reading">
       {blocks.map((b, i) => {
         switch (b.type) {
-          case "p":
+          case "p": {
             if (isShout(b.text)) return <h3 key={i}>{titleCase(b.text)}</h3>;
+            const st = splitStores(b.text);
+            if (st) {
+              const links = b.links.filter((l) => !/play\.google|apps\.apple/.test(l.href));
+              return (
+                <div key={i}>
+                  {st.rest && (
+                    <p>
+                      <Linked text={st.rest} links={links} />
+                    </p>
+                  )}
+                  <StoreBadges urls={st.stores} />
+                </div>
+              );
+            }
             return (
               <p key={i} className={b.lead ? "lead" : undefined}>
                 <Linked text={b.text} links={b.links} />
               </p>
             );
+          }
           case "h": {
             const t = isShout(b.text) ? titleCase(b.text) : b.text;
             return b.level === 2 ? <h2 key={i}>{t}</h2> : <h3 key={i}>{t}</h3>;
@@ -223,7 +347,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
                       <tr key={j} className="border-b border-line last:border-0 odd:bg-paper">
                         {r.map((c, k) => (
                           <td key={k} className="whitespace-pre-line px-4 py-3 align-top">
-                            <Linked text={c.text} links={c.links} />
+                            <Linked text={c.text} links={c.links} transform={isShout(c.text) ? titleCaseKeepSpaces : undefined} />
                           </td>
                         ))}
                       </tr>

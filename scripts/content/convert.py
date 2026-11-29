@@ -115,8 +115,22 @@ SPEAKER = re.compile(r"^(D\.?\s*:|D\s*:|M\.?\s*:|M\s*:|B\s*:|Bh\.\s*|Ch\.\s*|Yog
 SPEAKER_NAMES = {"d": "Devotee", "m": "Maharshi", "b": "Bhagavan", "bh": "Bhagavan", "ch": "Chadwick", "bhagavan": "Bhagavan"}
 DROP_TEXT = {"audio", "download", "play online", "play on", "lyrics", "tamil", "english", "telugu", "00:00", "sanskrit", "place", "contact", "timeline", "pdf"}
 
+# Spelling and formatting fixes for the old site's text
+CORRECTIONS = [
+    (r"Panaromic", "Panoramic"),
+    (r"Othe`r", "Other"),
+    (r"\bIphone\b", "iPhone"),
+    (r"Serios devotees", "Serious devotees"),
+    (r"The parayana is also available\s*(?=Android App Link)", "The parayana is also available as a mobile app: "),
+    (r"Please Visit\s*:\s*", "Please visit "),
+    # Books Search: the old page repeated the address several times in brackets
+    (r"\s*\(https://search\.gururamana\.org\S*", ""),
+]
+
 def clean(t):
     t = t.replace("\u200b", "").replace("\xa0", " ")
+    for a, b in CORRECTIONS:
+        t = re.sub(a, b, t)
     t = re.sub(r"[ \t]+", " ", t)
     t = re.sub(r"\n\s*\n+", "\n", t)
     return t.strip()
@@ -146,6 +160,13 @@ def convert(page):
         t = b["t"]
         if t == "img" and "logo_footer" in b.get("src", ""):
             break
+        # The old footer, when it is not preceded by its logo image
+        if clean(b.get("text", "")) in ("General Phone", "Quick Links") or clean(b.get("text", "")).startswith("©20"):
+            break
+        # Placeholder text left behind by the old website builder
+        if "double clicking on a text box" in b.get("text", ""):
+            i += 1
+            continue
         if t in ("p", "div") and clean(b.get("text", "")) == "Sri Ramanasramam" and i + 1 < len(blocks) and "606 603" in blocks[i + 1].get("text", ""):
             break
         if t in ("h3", "p", "div", "a") and clean(b.get("text", "")) in ("Title", "Caption", "TitleCaption"):
@@ -224,6 +245,8 @@ def convert(page):
                 if txt:
                     row.append({"text": txt, "links": links_of(blocks[j])})
                 j += 1
+            if row and row[0]["text"] == "Sri Ramanasramam" and any("606 603" in c["text"] for c in row):
+                break  # the old footer's address, laid out as a table row
             if row:
                 if out and out[-1]["type"] == "table":
                     out[-1]["rows"].append(row)

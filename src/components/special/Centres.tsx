@@ -124,7 +124,7 @@ export function Centres({ page }: { page: Page }) {
         ))}
       </div>
 
-      <div className="sticky top-[84px] z-10 -mx-2 mt-10 rounded-2xl bg-white/95 px-2 py-3 backdrop-blur">
+      <div className="sticky top-[118px] z-10 -mx-2 mt-10 xl:top-[124px] rounded-2xl bg-white/95 px-2 py-3 backdrop-blur">
         <label className="relative block">
           <span className="sr-only">Search centres by town, country or name</span>
           <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" />

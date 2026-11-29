@@ -143,7 +143,7 @@ export function PageBody({ route, children, wide = false }: { route: string; chi
       <div className={`grid gap-12 ${sec ? "lg:grid-cols-[16rem_1fr] xl:grid-cols-[17rem_1fr] xl:gap-16" : ""}`}>
         {sec && (
           <aside className="no-print order-last lg:order-first">
-            <div className="lg:sticky lg:top-28">
+            <div className="lg:sticky lg:top-[136px] xl:top-28">
               <SectionNav sec={sec} route={route} />
             </div>
           </aside>
