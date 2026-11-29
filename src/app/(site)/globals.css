@@ -392,3 +392,15 @@ html[data-motion="reduce"] [data-reveal] {
   padding: 0;
   color: inherit;
 }
+
+/* The wide header's medallion hangs below the header: keep the notice text clear of it */
+@media (min-width: 1280px) {
+  html:not([data-text]) .notice-clear {
+    padding-top: 3.25rem;
+  }
+}
+@media (min-width: 1536px) {
+  html[data-text] .notice-clear {
+    padding-top: 3.25rem;
+  }
+}

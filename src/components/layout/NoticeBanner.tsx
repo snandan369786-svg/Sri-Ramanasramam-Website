@@ -9,7 +9,7 @@ export function NoticeBanner() {
   const external = /^https?:/.test(notice.linkHref);
   return (
     <aside aria-label="Notice from the Ashram" className={important ? "bg-gold-pale text-ink" : "bg-mist text-forest-deep"}>
-      <div className="container-page flex flex-wrap items-center justify-center gap-x-4 gap-y-1 py-3 text-center text-[1rem]">
+      <div className="notice-clear container-page flex flex-wrap items-center justify-center gap-x-4 gap-y-1 py-3 text-center text-[1rem]">
         <p className="inline-flex items-start gap-2">
           <Info aria-hidden className={`mt-0.5 h-5 w-5 shrink-0 ${important ? "text-gold-ink" : "text-forest"}`} />
           <span>{notice.text}</span>
