@@ -19,7 +19,10 @@ export function Contact({ page }: { page: Page }) {
               </span>
             ))}
           </address>
-          <p className="mt-4 text-on-dark-muted">S. Ramanan, President</p>
+          <p className="mt-5 border-t border-white/15 pt-4">
+            <span className="block font-serif text-[1.2rem] text-white">{contact.president.name}</span>
+            <span className="eyebrow mt-1 block text-[0.72rem] text-gold-light">{contact.president.title}</span>
+          </p>
         </section>
 
         <section aria-labelledby="c-phone" className="rounded-2xl border border-line bg-white p-6 sm:p-7">

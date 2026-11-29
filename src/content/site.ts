@@ -18,6 +18,7 @@ export const site = {
 };
 
 export const contact = {
+  president: { name: "Dr Anand (Venkat S. Ramanan)", title: "President" },
   address: ["Sri Ramanasramam P.O.", "Tiruvannamalai, Tamil Nadu 606 603", "India"],
   phones: [
     { label: "General", numbers: ["+91 4175 237200", "+91 4175 237400", "+91 4175 236624"] },

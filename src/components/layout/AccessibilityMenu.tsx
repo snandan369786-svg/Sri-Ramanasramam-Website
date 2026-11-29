@@ -37,7 +37,7 @@ const sizes: { value: Prefs["text"]; label: string; sample: string }[] = [
  * reduced motion. Saved in the visitor's browser and applied before the page
  * paints on later visits (see the script in app/layout.tsx).
  */
-export function AccessibilityMenu() {
+export function AccessibilityMenu({ buttonClassName }: { buttonClassName?: string } = {}) {
   const [open, setOpen] = useState(false);
   const [prefs, setPrefs] = useState<Prefs>(DEFAULTS);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -94,9 +94,9 @@ export function AccessibilityMenu() {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 text-[0.95rem] font-semibold text-on-dark ring-1 ring-white/25 transition-colors hover:bg-white/20"
+        className={buttonClassName ?? "inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 text-[0.95rem] font-semibold text-on-dark ring-1 ring-white/25 transition-colors hover:bg-white/20"}
       >
-        <Accessibility aria-hidden className="h-5 w-5" strokeWidth={2} />
+        <Accessibility aria-hidden className="h-[17px] w-[17px] text-gold-light" strokeWidth={2} />
         Accessibility
       </button>
 

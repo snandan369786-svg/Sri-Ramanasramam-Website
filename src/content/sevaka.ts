@@ -1,5 +1,5 @@
 /**
- * SEVAKA — the website's question helper.
+ * RAMANA SEVAKA — the website's question helper (not AI).
  *
  * Sevaka does not use AI. It answers only with information already published
  * on this website: the ready answers below (each taken from, and linking to,
@@ -23,10 +23,10 @@ export type SevakaAnswer = {
 };
 
 export const sevakaIntro =
-  "Namaste. I’m Sevaka. I can help you find information on this website — about visiting the Ashram, daily timings, festivals, books, audio, and Bhagavan’s life and teachings.";
+  "Namaste. I’m Ramana Sevaka. I am not AI — I only show information already published on this website, about visiting the Ashram, daily timings, festivals, books, audio, and Bhagavan’s life and teachings.";
 
 export const sevakaNote =
-  "Sevaka answers only from what is published on this website. For anything else, please write to ashram@gururamana.org.";
+  "Ramana Sevaka is not AI. It shows only information published on this website. For anything else, please write to ashram@gururamana.org.";
 
 export const suggestions = [
   "How do I book a stay?",

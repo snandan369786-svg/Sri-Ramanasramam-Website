@@ -10,6 +10,10 @@ import { SearchDialog } from "@/components/layout/SearchDialog";
 import { sections } from "@/content/nav";
 import { dispensary, site } from "@/content/site";
 
+/** Quiet, matching buttons for the top strip (44px tall tap area) */
+const STRIP_BUTTON =
+  "inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-[0.88rem] font-semibold text-on-dark/90 transition-colors hover:bg-white/10 hover:text-white";
+
 const left = sections.slice(0, 4);
 const right = sections.slice(4);
 
@@ -107,39 +111,39 @@ export function Header() {
         Skip to main content
       </a>
 
-      {/* Top strip: contact, search, accessibility */}
+      {/* Top strip: contact · mantra · search and accessibility */}
       <div className="bg-forest-deep text-on-dark">
-        <div className="container-page flex min-h-12 items-center justify-between gap-2 py-1">
-          <ul className="flex items-center gap-x-1 text-[0.92rem] sm:gap-x-5">
+        <div className="container-page grid min-h-12 grid-cols-[1fr_auto] items-center gap-3 xl:grid-cols-[1fr_auto_1fr]">
+          <ul className="flex items-center text-[0.88rem] text-on-dark/90">
             <li>
-              <a href={`mailto:${site.email}`} className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 hover:underline">
-                <Mail aria-hidden className="h-4 w-4 text-gold-light" />
+              <a href={`mailto:${site.email}`} className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full px-1 hover:text-white hover:underline sm:px-2">
+                <Mail aria-hidden className="h-[15px] w-[15px] text-gold-light" />
                 <span className="hidden sm:inline">{site.email}</span>
                 <span className="sr-only sm:hidden">Email the Ashram</span>
               </a>
             </li>
+            <li aria-hidden className="mx-1 hidden h-4 w-px bg-white/20 sm:block" />
             <li>
-              <a href={site.phone.href} className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 hover:underline">
-                <Phone aria-hidden className="h-4 w-4 text-gold-light" />
+              <a href={site.phone.href} className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full px-1 hover:text-white hover:underline sm:px-2">
+                <Phone aria-hidden className="h-[15px] w-[15px] text-gold-light" />
                 <span className="hidden sm:inline">{site.phone.display}</span>
                 <span className="sr-only sm:hidden">Call the Ashram</span>
               </a>
             </li>
           </ul>
-          <p className="caps hidden text-[0.72rem] tracking-[0.2em] text-gold-light lg:block">{site.mantra}</p>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              aria-haspopup="dialog"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-3.5 text-[0.95rem] font-semibold text-on-dark ring-1 ring-white/25 transition-colors hover:bg-white/20 sm:px-4"
-            >
-              <Search aria-hidden className="h-[18px] w-[18px]" />
+
+          <p className="caps hidden whitespace-nowrap text-center text-[0.7rem] tracking-[0.24em] text-gold-light xl:block">
+            {site.mantra}
+          </p>
+
+          <div className="flex items-center justify-end">
+            <button type="button" onClick={() => setSearchOpen(true)} aria-haspopup="dialog" className={STRIP_BUTTON}>
+              <Search aria-hidden className="h-[16px] w-[16px] text-gold-light" />
               <span className="hidden min-[420px]:inline">Search</span>
               <span className="sr-only min-[420px]:hidden">Search the site</span>
-              <kbd className="hidden rounded border border-white/30 px-1.5 text-xs font-normal text-on-dark-muted xl:inline">/</kbd>
             </button>
-            <AccessibilityMenu />
+            <span aria-hidden className="mx-1 h-4 w-px bg-white/20" />
+            <AccessibilityMenu buttonClassName={STRIP_BUTTON} />
           </div>
         </div>
       </div>

@@ -105,7 +105,7 @@ export function Sevaka() {
         }`}
       >
         <LampMark className="h-10 w-10" />
-        {open ? "Close Sevaka" : "Ask Sevaka"}
+        {open ? "Close Ramana Sevaka" : "Ask Ramana Sevaka"}
       </button>
 
       {/* Panel */}
@@ -121,9 +121,14 @@ export function Sevaka() {
           <LampMark className="h-11 w-11" />
           <div className="min-w-0 flex-1">
             <h2 id="sevaka-title" className="caps text-[1.15rem] tracking-[0.12em] text-white">
-              Sevaka
+              Ramana Sevaka
             </h2>
-            <p className="text-[0.82rem] text-on-dark-muted">Ask the Ashram · answers from this website</p>
+            <p className="mt-0.5 flex flex-wrap items-center gap-2 text-[0.82rem] text-on-dark-muted">
+              Ask the Ashram
+              <span className="rounded-full bg-gold-light px-2 py-[1px] text-[0.68rem] font-bold uppercase tracking-[0.08em] text-forest-deep">
+                Not AI
+              </span>
+            </p>
           </div>
           {msgs.length > 0 && (
             <button
@@ -144,11 +149,11 @@ export function Sevaka() {
             className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/10"
           >
             <X aria-hidden className="h-5 w-5" />
-            <span className="sr-only">Close Sevaka</span>
+            <span className="sr-only">Close Ramana Sevaka</span>
           </button>
         </header>
 
-        <div ref={logRef} role="log" aria-live="polite" aria-label="Conversation with Sevaka" className="flex-1 space-y-4 overflow-y-auto bg-paper px-4 py-5">
+        <div ref={logRef} role="log" aria-live="polite" aria-label="Conversation with Ramana Sevaka" className="flex-1 space-y-4 overflow-y-auto bg-paper px-4 py-5">
           {/* Welcome */}
           <div className="flex gap-2.5">
             <LampMark className="mt-0.5 h-8 w-8" />
@@ -188,7 +193,7 @@ export function Sevaka() {
                 <LampMark className="mt-0.5 h-8 w-8" />
                 <div className="min-w-0 max-w-[88%] space-y-3">
                   <div className="rounded-2xl rounded-tl-sm bg-white px-4 py-3 text-[0.98rem] leading-relaxed shadow-sm ring-1 ring-line">
-                    <span className="sr-only">Sevaka: </span>
+                    <span className="sr-only">Ramana Sevaka: </span>
                     {m.text.split("\n\n").map((p, j) => (
                       <p key={j} className={j ? "mt-2.5" : ""}>
                         {p}

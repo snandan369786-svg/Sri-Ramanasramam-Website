@@ -113,7 +113,7 @@ def alt_from_name(path):
 
 SPEAKER = re.compile(r"^(D\.?\s*:|D\s*:|M\.?\s*:|M\s*:|B\s*:|Bh\.\s*|Ch\.\s*|Yoganatha\w*\s*:|Bhagavan\s*:)\s*", re.I)
 SPEAKER_NAMES = {"d": "Devotee", "m": "Maharshi", "b": "Bhagavan", "bh": "Bhagavan", "ch": "Chadwick", "bhagavan": "Bhagavan"}
-DROP_TEXT = {"alternative players", "audio", "download", "play online", "play on", "lyrics", "tamil", "english", "telugu", "00:00", "sanskrit", "place", "contact", "timeline", "pdf"}
+DROP_TEXT = {"sri venkat", "alternative players", "audio", "download", "play online", "play on", "lyrics", "tamil", "english", "telugu", "00:00", "sanskrit", "place", "contact", "timeline", "pdf"}
 
 # Spelling and formatting fixes for the old site's text
 CORRECTIONS = [
@@ -121,6 +121,8 @@ CORRECTIONS = [
     (r"Othe`r", "Other"),
     (r"\bIphone\b", "iPhone"),
     (r"Serios devotees", "Serious devotees"),
+    # Contact page: the President's full name (old site showed "Sri Venkat" and "S. Ramanan, President" separately)
+    (r"^S\. Ramanan, President$", "Dr Anand (Venkat S. Ramanan), President"),
     (r"The parayana is also available\s*(?=Android App Link)", "The parayana is also available as a mobile app: "),
     (r"Please Visit\s*:\s*", "Please visit "),
     # Books Search: the old page repeated the address several times in brackets
