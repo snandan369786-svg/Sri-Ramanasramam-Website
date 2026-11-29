@@ -43,7 +43,7 @@ export default async function Home() {
         <h1 className="font-serif text-[2.3rem] font-semibold leading-tight text-forest-deep">Namaste, {user.name}</h1>
         <p className="mt-1 text-muted">
           {user.role === "president"
-            ? "Changes proposed by the staff wait here for your approval. Nothing reaches the website until you approve it."
+            ? "Changes proposed by the staff wait here for your approval; nothing they propose reaches the website until you approve it. Changes you make yourself are published straight away."
             : "Propose a change to the website. The President reviews it, and once approved it is published automatically."}
         </p>
         {site && (
@@ -75,8 +75,7 @@ export default async function Home() {
         )}
       </section>
 
-      {user.role === "staff" && (
-        <section aria-labelledby="change-title">
+      <section aria-labelledby="change-title">
           <h2 id="change-title" className="text-[1.3rem] font-semibold text-forest-deep">
             What would you like to change?
           </h2>
@@ -98,7 +97,6 @@ export default async function Home() {
             })}
           </ul>
         </section>
-      )}
 
       <section aria-labelledby="history-title">
         <h2 id="history-title" className="text-[1.3rem] font-semibold text-forest-deep">

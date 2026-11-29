@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ doc: string }>; searchParams: Promise<{ from?: string }> };
 
 export default async function EditPage({ params, searchParams }: Props) {
-  await requireUser("staff");
+  const user = await requireUser();
   const doc = docById((await params).doc);
   if (!doc) notFound();
   const from = Number((await searchParams).from) || undefined;
@@ -63,7 +63,7 @@ export default async function EditPage({ params, searchParams }: Props) {
           ). This form shows the website as it is now, without that change. If both are approved, the later one may need to be redone.
         </p>
       )}
-      <EditForm docId={doc.id} current={current} start={start} revises={comment !== undefined ? from : undefined} />
+      <EditForm docId={doc.id} current={current} start={start} revises={comment !== undefined ? from : undefined} president={user.role === "president"} />
     </div>
   );
 }

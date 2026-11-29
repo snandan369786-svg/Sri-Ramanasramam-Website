@@ -164,7 +164,10 @@ export async function createProposal(doc: Doc, data: Record<string, unknown>, no
       title: `${doc.title}: ${note}`,
       head: branch,
       base: base(),
-      body: `Proposed by **${user.name}** on the Ramana Seva Desk.\n\n> ${note}\n\nWaiting for the President’s approval. Please review and approve on the desk, not here.\n\n<!-- desk-meta:${b64(JSON.stringify(meta))} -->`,
+      body:
+        user.role === "president"
+          ? `Made by **${user.name}** (President) on the Ramana Seva Desk and published directly.\n\n> ${note}\n\n<!-- desk-meta:${b64(JSON.stringify(meta))} -->`
+          : `Proposed by **${user.name}** on the Ramana Seva Desk.\n\n> ${note}\n\nWaiting for the President’s approval. Please review and approve on the desk, not here.\n\n<!-- desk-meta:${b64(JSON.stringify(meta))} -->`,
     }),
   });
   return pr.number;
@@ -179,21 +182,30 @@ export async function approve(n: number, user: User) {
   const got = await getProposal(n);
   if (!got || got.p.status !== "waiting") throw new Error("This proposal is no longer waiting for approval.");
   const { p, pr } = got;
-  try {
-    await gh(`/pulls/${n}/merge`, {
-      method: "PUT",
-      body: JSON.stringify({
-        merge_method: "squash",
-        sha: p.headSha,
-        commit_title: `${p.title} (#${n})`,
-        commit_message: `Proposed by ${p.meta.byName}. Approved by ${user.name} on the Ramana Seva Desk.`,
-      }),
-    });
-  } catch (e) {
-    if (e instanceof GitHubError && (e.status === 405 || e.status === 409)) {
-      throw new Error("This change clashes with a newer change to the same section, so it cannot be published as it is. Please send it back so it can be proposed again from the current website.");
+  const own = p.meta.byName === user.name;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await gh(`/pulls/${n}/merge`, {
+        method: "PUT",
+        body: JSON.stringify({
+          merge_method: "squash",
+          sha: p.headSha,
+          commit_title: `${p.title} (#${n})`,
+          commit_message: own ? `Made and published by ${user.name} on the Ramana Seva Desk.` : `Proposed by ${p.meta.byName}. Approved by ${user.name} on the Ramana Seva Desk.`,
+        }),
+      });
+      break;
+    } catch (e) {
+      // A pull request made moments ago may not be ready to merge yet
+      if (e instanceof GitHubError && e.status === 405 && attempt < 4) {
+        await new Promise((r) => setTimeout(r, 1500 * attempt));
+        continue;
+      }
+      if (e instanceof GitHubError && (e.status === 405 || e.status === 409)) {
+        throw new Error("This change clashes with a newer change to the same section, so it cannot be published as it is. Please send it back so it can be proposed again from the current website.");
+      }
+      throw e;
     }
-    throw e;
   }
   // Record who approved, then tidy up the branch
   await decide(pr, { status: "published", by: user.name, at: new Date().toISOString() }, false).catch(() => {});

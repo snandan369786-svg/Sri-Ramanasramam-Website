@@ -166,14 +166,20 @@ function ListEditor({ f, value, onChange }: { f: Field & { kind: "list" }; value
   );
 }
 
-export function EditForm({ docId, current, start, revises }: { docId: string; current: Obj; start: Obj; revises?: number }) {
+export function EditForm({ docId, current, start, revises, president = false }: { docId: string; current: Obj; start: Obj; revises?: number; president?: boolean }) {
   const doc = docById(docId)!;
   const [data, setData] = useState<Obj>(start);
   const [state, action, pending] = useActionState(propose, undefined);
   const changes = useMemo(() => diffFields(doc.fields, current, data), [doc, current, data]);
 
   return (
-    <form action={action} className="space-y-8">
+    <form
+      action={action}
+      onSubmit={(e) => {
+        if (president && !confirm("Publish this change to the website now?")) e.preventDefault();
+      }}
+      className="space-y-8"
+    >
       <input type="hidden" name="doc" value={doc.id} />
       <input type="hidden" name="data" value={JSON.stringify(data)} />
       {revises && <input type="hidden" name="revises" value={revises} />}
@@ -188,7 +194,7 @@ export function EditForm({ docId, current, start, revises }: { docId: string; cu
         <h2 id="yours" className="text-[1.2rem] font-semibold text-forest-deep">
           Your changes ({changes.length})
         </h2>
-        <p className="help">This is what the President will see.</p>
+        <p className="help">{president ? "Check these before publishing." : "This is what the President will see."}</p>
         <div className="mt-4">{changes.length ? <ChangeList changes={changes} /> : <p className="text-muted">Nothing changed yet.</p>}</div>
       </section>
 
@@ -196,14 +202,16 @@ export function EditForm({ docId, current, start, revises }: { docId: string; cu
         <ErrorBox state={state} />
         <div>
           <label htmlFor="note" className="label">
-            Note for the President <span className="text-danger">*</span>
+            {president ? "Note for the record" : "Note for the President"} <span className="text-danger">*</span>
           </label>
           <p className="help">In a few words: what you changed and why. For example: “Deepam dates for 2027 added”.</p>
           <input id="note" name="note" required maxLength={120} className="input mt-1.5" />
         </div>
         <button className="btn btn-primary" disabled={pending || !changes.length}>
-          <Send aria-hidden className="h-4 w-4" /> {pending ? "Sending…" : "Send to the President for approval"}
+          <Send aria-hidden className="h-4 w-4" />{" "}
+          {president ? (pending ? "Publishing…" : "Publish now") : pending ? "Sending…" : "Send to the President for approval"}
         </button>
+        {president && <p className="help">The website updates itself in about two minutes. The change is kept in Recent decisions.</p>}
       </div>
     </form>
   );

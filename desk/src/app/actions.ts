@@ -58,6 +58,17 @@ export async function propose(_: FormState, form: FormData): Promise<FormState> 
   } catch (e) {
     return { error: `The proposal could not be sent: ${(e as Error).message}` };
   }
+  if (user.role === "president") {
+    // The President's own changes need no approval: publish straight away
+    try {
+      await approve(n, user);
+    } catch (e) {
+      revalidatePath("/");
+      return { error: `Saved, but not yet published: ${(e as Error).message} You can publish it from the desk.` };
+    }
+    revalidatePath("/");
+    redirect(`/proposals/${n}?approved=1`);
+  }
   revalidatePath("/");
   redirect(`/proposals/${n}?sent=1`);
 }

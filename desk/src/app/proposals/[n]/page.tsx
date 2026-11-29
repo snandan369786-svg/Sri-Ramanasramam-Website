@@ -44,7 +44,7 @@ export default async function ProposalPage({ params, searchParams }: Props) {
       )}
       {flags.approved && p.status === "published" && (
         <p role="status" className="rounded-xl border border-forest/30 bg-mist p-4 font-semibold text-forest-deep">
-          Approved. The website is publishing the change now; it will be live in about two minutes.
+          {p.meta.by === "president" ? "Published." : "Approved."} The website is updating now; the change will be live in about two minutes.
         </p>
       )}
 
@@ -53,7 +53,7 @@ export default async function ProposalPage({ params, searchParams }: Props) {
         <h1 className="font-serif text-[2.2rem] font-semibold leading-tight text-forest-deep">{doc.title}</h1>
         <p className="text-[1.1rem]">“{p.meta.note}”</p>
         <p className="text-muted">
-          Proposed by {p.meta.byName} on {when(p.createdAt)}
+          {p.meta.by === "president" ? "Made" : "Proposed"} by {p.meta.byName} on {when(p.createdAt)}
           {p.meta.revises ? (
             <>
               {" "}· revises{" "}
@@ -65,7 +65,7 @@ export default async function ProposalPage({ params, searchParams }: Props) {
         </p>
         {p.decision && p.status !== "waiting" && (
           <p className="text-muted">
-            {p.status === "published" ? "Approved" : p.status === "withdrawn" ? "Withdrawn" : "Sent back"} by {p.decision.by} on {when(p.decision.at)}
+            {p.status === "published" ? (p.meta.by === "president" ? "Published" : "Approved") : p.status === "withdrawn" ? "Withdrawn" : "Sent back"} by {p.decision.by} on {when(p.decision.at)}
           </p>
         )}
       </div>
