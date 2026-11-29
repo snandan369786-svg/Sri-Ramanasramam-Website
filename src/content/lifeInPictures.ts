@@ -107,9 +107,10 @@ export const moments: Moment[] = [
     year: "1896",
     title: "Patala Lingam",
     text: "To escape boys who threw stones at the young Brahmana Swami, he sat in an underground vault where no sunlight reached, so absorbed in the Self that he did not notice the ants and vermin biting him. Devotees carried him out, still unaware.",
-    image: "/media/site/Bhagavan/TEM_008_ac_patalalingam-ruin.png",
-    alt: "The underground Patala Lingam shrine in the Arunachaleswara temple",
-    caption: "The Patala Lingam vault",
+    image: `${G}/SOH_001_ac_seated-on-rock-when-young_news-print_BN.jpg`,
+    alt: "Sri Ramana Maharshi as a young man, seated quietly on a rock on the Hill",
+    caption: "Bhagavan in his early years at Arunachala",
+    contain: true,
     link: { label: "Read about his years at Arunachala", href: "/bhagavan/at-arunachala" },
   },
   {
