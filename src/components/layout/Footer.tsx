@@ -1,99 +1,115 @@
+import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { contact, quickLinks, site, social } from "@/content/site";
+import { sections, utilityPages } from "@/content/nav";
+import { apps, contact, site, social } from "@/content/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-forest-deep text-on-dark-muted">
-      <div className="container-page pb-10 pt-16 sm:pt-20">
-        <p className="display max-w-3xl text-[2rem] text-on-dark sm:text-[2.6rem]">
-          {site.mantra}
-        </p>
+    <footer className="relative mt-24 bg-forest-deep text-on-dark-muted">
+      {/* Medallion straddling the top edge */}
+      <div aria-hidden className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2">
+        <span className="relative block h-24 w-24 overflow-hidden rounded-full border-4 border-forest-deep ring-1 ring-gold/70">
+          <Image src="/media/portraits/ramana-mark.png" alt="" fill sizes="96px" className="object-cover" />
+        </span>
+      </div>
 
-        <div className="mt-12 grid gap-12 border-t border-white/15 pt-12 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="container-page pb-10 pt-20">
+        <p className="caps text-center text-[1.35rem] tracking-[0.16em] text-gold-light sm:text-[1.7rem]">{site.mantra}</p>
+        <div aria-hidden className="ornament mx-auto mt-6 max-w-xs text-gold-light">
+          <span className="h-2 w-2 rotate-45 bg-current" />
+        </div>
+
+        <nav aria-label="Footer" className="mt-14 grid gap-10 sm:grid-cols-3 lg:grid-cols-6">
+          {sections.map((s) => (
+            <div key={s.key}>
+              <h2 className="caps text-[0.95rem] tracking-[0.14em] text-on-dark">
+                <Link href={s.href} className="hover:text-gold-light">
+                  {s.title}
+                </Link>
+              </h2>
+              <ul className="mt-4 space-y-1.5 text-[0.95rem]">
+                {s.pages.slice(s.href === s.pages[0].href ? 1 : 0, 8).map((p) => (
+                  <li key={p.href}>
+                    <Link href={p.href} className="inline-block py-0.5 hover:text-on-dark hover:underline">
+                      {p.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+
+        <div className="mt-14 grid gap-10 border-t border-white/15 pt-12 md:grid-cols-3">
           <div>
-            <h2 className="eyebrow text-gold-light">Visit</h2>
-            <address className="mt-4 text-[1.02rem] not-italic leading-relaxed text-on-dark">
-              {contact.address.map((line) => (
-                <span key={line} className="block">
-                  {line}
+            <h2 className="eyebrow text-gold-light">Sri Ramanasramam</h2>
+            <address className="mt-4 not-italic leading-relaxed text-on-dark">
+              {contact.address.map((l) => (
+                <span key={l} className="block">
+                  {l}
                 </span>
               ))}
             </address>
-            <a
-              href={contact.mapAndContact}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-semibold text-on-dark underline decoration-gold-light/50 underline-offset-4 hover:decoration-gold-light"
-            >
-              Map &amp; contact information
-              <ArrowUpRight aria-hidden className="h-4 w-4" />
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            <Link href="/ashram/contact" className="mt-3 inline-flex min-h-11 items-center font-semibold text-on-dark underline decoration-gold-light/50 underline-offset-4 hover:decoration-gold-light">
+              Map, phone numbers &amp; email
+            </Link>
           </div>
-
           <div>
             <h2 className="eyebrow text-gold-light">Contact</h2>
-            <dl className="mt-4 space-y-4 text-[1.02rem]">
-              <div>
-                <dt className="text-sm">Email</dt>
-                <dd>
-                  <a href={`mailto:${site.email}`} className="text-on-dark underline-offset-4 hover:underline">
-                    {site.email}
+            <ul className="mt-4 space-y-1.5">
+              <li>
+                <a href={`mailto:${site.email}`} className="text-on-dark hover:underline">
+                  {site.email}
+                </a>
+              </li>
+              {contact.phones[0].numbers.map((n) => (
+                <li key={n}>
+                  <a href={`tel:${n.replace(/\s/g, "")}`} className="text-on-dark hover:underline">
+                    {n}
                   </a>
-                </dd>
-              </div>
-              {contact.phones.map((p) => (
-                <div key={p.label}>
-                  <dt className="text-sm">{p.label} phone</dt>
-                  {p.numbers.map((n) => (
-                    <dd key={n}>
-                      <a href={`tel:${n.replace(/\s/g, "")}`} className="text-on-dark underline-offset-4 hover:underline">
-                        {n}
-                      </a>
-                    </dd>
-                  ))}
-                </div>
+                </li>
               ))}
-            </dl>
+            </ul>
           </div>
-
-          <nav aria-labelledby="footer-links">
-            <h2 id="footer-links" className="eyebrow text-gold-light">
-              Quick links
-            </h2>
-            <ul className="mt-4 space-y-1">
-              {quickLinks.map((l) => (
-                <li key={l.href}>
+          <div>
+            <h2 className="eyebrow text-gold-light">Follow &amp; download</h2>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {social.map((s) => (
+                <li key={s.label}>
                   <a
-                    href={l.href}
+                    href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-10 items-center text-[1.02rem] text-on-dark underline-offset-4 hover:underline"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-semibold text-on-dark ring-1 ring-white/25 hover:bg-white/10"
                   >
-                    {l.label}
+                    {s.label}
+                    <ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </li>
               ))}
             </ul>
-          </nav>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <a href={apps.ios} target="_blank" rel="noopener noreferrer" className="rounded-lg">
+                <Image src="/media/badges/app-store.png" alt="Download the Ramanasramam app on the App Store" width={150} height={50} />
+              </a>
+              <a href={apps.android} target="_blank" rel="noopener noreferrer" className="rounded-lg">
+                <Image src="/media/badges/google-play.png" alt="Get the Ramanasramam app on Google Play" width={150} height={50} />
+              </a>
+            </div>
+          </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-6 border-t border-white/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm">© {year} Sri Ramanasramam, Tiruvannamalai.</p>
-          <ul aria-label="Follow the Ashram" className="flex flex-wrap gap-3">
-            {social.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold text-on-dark ring-1 ring-white/25 hover:bg-white/10"
-                >
-                  {s.label}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
+        <div className="mt-12 flex flex-col gap-4 border-t border-white/15 pt-8 text-sm sm:flex-row sm:items-center sm:justify-between">
+          <p>© {year} Sri Ramanasramam, Tiruvannamalai. All rights reserved.</p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-1">
+            {utilityPages.map((p) => (
+              <li key={p.href}>
+                <Link href={p.href} className="hover:text-on-dark hover:underline">
+                  {p.title}
+                </Link>
               </li>
             ))}
           </ul>

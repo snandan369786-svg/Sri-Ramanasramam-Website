@@ -19,7 +19,11 @@
   --color-on-dark: #f3f8f4;
   --color-on-dark-muted: #c9dcd0; /* 9.6:1 on forest-deep */
 
+  --color-ivory: #fbf9f3; /* warm white for reading pages */
+  --color-gold-pale: #f4ead2;
+
   --font-serif: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  --font-caps: var(--font-inscription), "Cinzel", "Trajan Pro", Georgia, serif;
   --font-sans: var(--font-body), "Inter", system-ui, sans-serif;
 }
 
@@ -37,11 +41,8 @@ html[data-text="larger"] {
   html[data-text] .nav-desktop {
     display: none;
   }
-  html[data-text] .nav-toggle {
-    display: inline-flex;
-  }
-  html[data-text] #mobile-menu:not([hidden]) {
-    display: block;
+  html[data-text] .brand-compact {
+    display: flex;
   }
 }
 
@@ -209,4 +210,127 @@ html[data-motion="reduce"] *::before,
 html[data-motion="reduce"] *::after {
   animation: none !important;
   transition: none !important;
+}
+
+/* ── Inscriptional capitals (titles, like carved lettering) ─────────────── */
+.caps {
+  font-family: var(--font-caps);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.12;
+  text-transform: uppercase;
+}
+
+/* ── Long-form reading ──────────────────────────────────────────────────── */
+.reading {
+  font-size: 1.125rem;
+  line-height: 1.85;
+  color: var(--color-ink);
+}
+.reading > * + * {
+  margin-top: 1.25em;
+}
+.reading h2 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1.15;
+  color: var(--color-forest-deep);
+  margin-top: 2.2em;
+}
+.reading h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  color: var(--color-forest-deep);
+  margin-top: 1.8em;
+}
+.reading a:not(.btn) {
+  color: var(--color-forest);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, var(--color-forest) 40%, transparent);
+}
+.reading a:not(.btn):hover {
+  text-decoration-color: currentColor;
+}
+.reading ul,
+.reading ol {
+  padding-left: 1.4em;
+}
+.reading ul {
+  list-style: none;
+}
+.reading ul > li {
+  position: relative;
+}
+.reading ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.1em;
+  top: 0.78em;
+  width: 0.38em;
+  height: 0.38em;
+  transform: rotate(45deg);
+  background: var(--color-gold);
+}
+.reading ol {
+  list-style: decimal;
+}
+.reading li + li {
+  margin-top: 0.5em;
+}
+.reading li::marker {
+  color: var(--color-gold-ink);
+  font-weight: 600;
+}
+/* Drop cap on the first paragraph of an article */
+.reading > p.lead:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-caps);
+  font-size: 3.6em;
+  line-height: 0.85;
+  padding: 0.08em 0.12em 0 0;
+  color: var(--color-forest);
+}
+
+/* Ornamental rule: a small diamond between two hairlines */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--color-gold);
+}
+.ornament::before,
+.ornament::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+/* Thin custom scrollbars for horizontal rails */
+.rail {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-leaf-light) transparent;
+  scroll-snap-type: x mandatory;
+}
+.rail > * {
+  scroll-snap-align: start;
+}
+
+@media print {
+  header,
+  footer,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  .reading {
+    font-size: 12pt;
+  }
 }

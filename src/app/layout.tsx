@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
-import { contact, site } from "@/content/site";
+import { Cinzel, Cormorant_Garamond, Inter } from "next/font/google";
+import { site } from "@/content/site";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { VideoProvider } from "@/components/video/VideoProvider";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
@@ -8,6 +11,13 @@ const display = Cormorant_Garamond({
   weight: ["500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-display",
+  display: "swap",
+});
+
+const inscription = Cinzel({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inscription",
   display: "swap",
 });
 
@@ -21,7 +31,7 @@ const title = `${site.name} | Bhagavan Sri Ramana Maharshi`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: title, template: `%s | ${site.name}` },
+  title: { default: title, template: `%s · ${site.name}` },
   description: site.description,
   applicationName: site.name,
   alternates: { canonical: "/" },
@@ -32,7 +42,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     title,
     description: site.description,
-    images: [{ url: "/images/ramana-portrait.jpg", width: 1115, height: 1600 }],
+    images: [{ url: "/media/portraits/ramana-portrait.jpg", width: 1115, height: 1600 }],
   },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false, address: false, email: false },
@@ -59,7 +69,6 @@ const jsonLd = {
     postalCode: "606603",
     addressCountry: "IN",
   },
-  hasMap: contact.mapAndContact,
 };
 
 /* Applies saved accessibility preferences before the first paint, so the page
@@ -72,7 +81,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${display.variable} ${body.variable}`}
+      className={`${display.variable} ${inscription.variable} ${body.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -83,7 +92,13 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {children}
+        <VideoProvider>
+          <Header />
+          <main id="main" tabIndex={-1} className="outline-none">
+            {children}
+          </main>
+          <Footer />
+        </VideoProvider>
       </body>
     </html>
   );
