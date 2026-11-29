@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { LogoMark } from "@/components/layout/LogoMark";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Mail, Menu, Phone, Search } from "lucide-react";
@@ -109,9 +109,7 @@ export function Header() {
         <div className="container-page relative flex h-[76px] items-center justify-between gap-3">
           {/* Wordmark */}
           <Link href="/" className="brand-compact group flex min-w-0 items-center gap-3 text-forest-deep xl:hidden">
-            <span className="relative block h-[40px] w-[40px] shrink-0 overflow-hidden rounded-full ring-2 ring-gold/70 ring-offset-2 min-[420px]:h-[46px] min-[420px]:w-[46px]">
-              <Image src="/media/portraits/ramana-mark.png" alt="" fill sizes="46px" className="object-cover" priority />
-            </span>
+            <LogoMark className="h-[52px] min-[420px]:h-[58px]" sizes="48px" priority />
             <span className="caps flex flex-col text-[14px] font-semibold leading-[1.1] tracking-[0.04em] min-[420px]:block min-[420px]:text-[19px] min-[420px]:tracking-[0.08em]">
               <span className="text-[11px] tracking-[0.3em] text-gold-ink min-[420px]:text-[19px] min-[420px]:tracking-[0.08em] min-[420px]:text-forest-deep">Sri </span>
               <span>Ramanasramam</span>
@@ -127,9 +125,12 @@ export function Header() {
               ))}
             </ul>
             <Link href="/" className="group relative mx-6 flex flex-col items-center 2xl:mx-10">
-              <span className="relative -mb-9 block h-[92px] w-[92px] overflow-hidden rounded-full border-4 border-white bg-white shadow-[0_10px_30px_-10px_rgba(18,58,39,0.45)] ring-1 ring-gold/60 transition-transform group-hover:scale-[1.03]">
-                <Image src="/media/portraits/ramana-mark.png" alt="" fill sizes="92px" className="object-cover" priority />
-              </span>
+              <LogoMark
+                className="-mb-12 h-[116px] border-4 border-white shadow-[0_10px_30px_-10px_rgba(18,58,39,0.45)] transition-transform group-hover:scale-[1.03]"
+                ring="ring-1 ring-gold/60"
+                sizes="96px"
+                priority
+              />
               <span className="sr-only">Sri Ramanasramam — home</span>
             </Link>
             <ul className="flex flex-1 items-center justify-start">

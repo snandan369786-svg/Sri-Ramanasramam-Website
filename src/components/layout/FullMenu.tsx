@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { LogoMark } from "@/components/layout/LogoMark";
 import { useEffect, useRef } from "react";
 import { CalendarDays, Clock, Home, Images, Radio, Search, X } from "lucide-react";
 import { sections } from "@/content/nav";
@@ -44,9 +44,7 @@ export function FullMenu({ open, onClose, onSearch }: { open: boolean; onClose: 
         <div className="sticky top-0 z-10 border-b border-line bg-white/95 backdrop-blur">
           <div className="container-page flex h-[76px] items-center justify-between gap-3">
             <Link href="/" onClick={onClose} className="flex items-center gap-3 text-forest-deep">
-              <span className="relative block h-[46px] w-[46px] overflow-hidden rounded-full ring-2 ring-gold/70 ring-offset-2">
-                <Image src="/media/portraits/ramana-mark.png" alt="" fill sizes="46px" className="object-cover" />
-              </span>
+              <LogoMark className="h-[58px]" sizes="48px" />
               <span className="caps text-[19px] font-semibold tracking-[0.08em]">Sri Ramanasramam</span>
             </Link>
             <div className="flex items-center gap-2">

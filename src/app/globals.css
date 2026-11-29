@@ -358,3 +358,11 @@ html[data-motion="reduce"] [data-reveal] {
   opacity: 1 !important;
   transform: none !important;
 }
+
+/* Life in Pictures: every moment the same height on wide screens, so the
+   years fall at even intervals (min-height, so larger text never clips) */
+@media (min-width: 1024px) {
+  .moment {
+    min-height: 26rem;
+  }
+}

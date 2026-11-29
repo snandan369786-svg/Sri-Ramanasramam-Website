@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { LogoMark } from "@/components/layout/LogoMark";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { closingQuote, eras, moments, type Moment } from "@/content/lifeInPictures";
@@ -157,36 +158,40 @@ export function LifeInPictures() {
               return (
                 <li key={`${m.year}-${m.title}`} className="relative">
                   {era && (
-                    <div id={`era-${era.key}`} data-reveal className="scroll-mt-48 pb-12 pt-6 xl:scroll-mt-60">
-                      <span aria-hidden className="absolute -left-10 top-8 -ml-[9px] flex h-[19px] w-[19px] items-center justify-center rounded-full border border-gold bg-white sm:-left-14">
+                    <div id={`era-${era.key}`} data-reveal className="flex h-40 scroll-mt-48 flex-col justify-center xl:scroll-mt-60">
+                      <span aria-hidden className="absolute -left-10 top-[4.4rem] -ml-[9px] flex h-[19px] w-[19px] items-center justify-center rounded-full border border-gold bg-white sm:-left-14">
                         <span className="h-[7px] w-[7px] rotate-45 bg-gold" />
                       </span>
                       <p className="eyebrow text-gold-ink">{era.years}</p>
                       <h2 className="caps mt-2 text-[2rem] tracking-[0.12em] text-forest-deep sm:text-[2.5rem]">{era.title}</h2>
                     </div>
                   )}
-                  <article data-moment={i} aria-labelledby={`m-${i}`} className="relative pb-20 last:pb-0">
+                  {/* Every moment has the same structure and, on wide screens, the same height */}
+                  <article data-moment={i} aria-labelledby={`m-${i}`} className="moment relative pb-16 lg:pb-0">
                     <span
                       aria-hidden
-                      className={`absolute -left-10 top-5 -ml-[6px] h-[13px] w-[13px] rotate-45 border transition-all duration-500 sm:-left-14 ${
+                      className={`absolute -left-10 top-[2.95rem] -ml-[6px] h-[13px] w-[13px] rotate-45 border transition-all duration-500 sm:-left-14 sm:top-[3.3rem] ${
                         reached ? "border-gold bg-gold" : "border-gold/60 bg-white"
                       } ${isActive ? "scale-125 shadow-[0_0_0_6px_rgba(184,145,63,0.18)]" : ""}`}
                     />
-                    <div data-reveal>
+                    <div data-reveal className="flex h-full flex-col">
                       <p className="flex flex-col">
-                        {m.date && <span className="eyebrow mb-2 text-muted">{m.date}</span>}
+                        <span className="eyebrow mb-2 block h-6 leading-6 text-muted">{m.date ?? " "}</span>
                         <span
-                          className={`caps text-[2.8rem] leading-none tracking-[0.04em] transition-colors duration-500 sm:text-[3.4rem] ${
+                          className={`whitespace-nowrap font-caps text-[2.4rem] font-medium leading-none tracking-[0.02em] transition-colors duration-500 sm:text-[3rem] ${
                             isActive ? "text-gold-ink" : "text-gold/60"
                           }`}
                         >
                           {m.year}
                         </span>
                       </p>
-                      <h3 id={`m-${i}`} className="mt-4 font-serif text-[1.8rem] font-semibold leading-tight text-forest-deep sm:text-[2.05rem]">
+                      <h3
+                        id={`m-${i}`}
+                        className="mt-4 flex min-h-[2.3em] items-start font-serif text-[1.75rem] font-semibold leading-[1.15] text-forest-deep sm:text-[1.95rem]"
+                      >
                         {m.title}
                       </h3>
-                      <p className="mt-3 max-w-xl text-[1.08rem] leading-[1.85] text-ink/85">{m.text}</p>
+                      <p className="mt-2 max-w-xl text-[1.08rem] leading-[1.85] text-ink/85">{m.text}</p>
 
                       {/* Small screens: the photograph with its moment */}
                       <figure className="mt-7 lg:hidden">
@@ -201,14 +206,17 @@ export function LifeInPictures() {
                       {/* Large screens: the photo beside the text is decorative, so describe it here for screen readers */}
                       <p className="hidden lg:block lg:sr-only">Photograph: {m.alt}</p>
 
-                      {m.link && (
-                        <Link
-                          href={m.link.href}
-                          className="mt-5 inline-flex min-h-11 items-center gap-1.5 font-semibold text-forest underline decoration-forest/30 underline-offset-4 hover:decoration-forest"
-                        >
-                          {m.link.label} <ArrowRight aria-hidden className="h-4 w-4" />
-                        </Link>
-                      )}
+                      {/* Link row is always present so every moment ends at the same point */}
+                      <div className="mt-4 min-h-11">
+                        {m.link && (
+                          <Link
+                            href={m.link.href}
+                            className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-forest underline decoration-forest/30 underline-offset-4 hover:decoration-forest"
+                          >
+                            {m.link.label} <ArrowRight aria-hidden className="h-4 w-4" />
+                          </Link>
+                        )}
+                      </div>
                     </div>
                   </article>
                 </li>
@@ -219,9 +227,7 @@ export function LifeInPictures() {
       </div>
 
       <figure data-reveal className="mx-auto mt-24 max-w-3xl rounded-[2rem] bg-forest-deep px-8 py-14 text-center text-on-dark sm:px-14">
-        <div className="relative mx-auto h-24 w-24 overflow-hidden rounded-full ring-2 ring-gold/70 ring-offset-4 ring-offset-forest-deep">
-          <Image src="/media/portraits/ramana-mark.png" alt="" fill sizes="96px" className="object-cover" />
-        </div>
+        <LogoMark className="mx-auto h-32" ring="ring-2 ring-gold/70 ring-offset-4 ring-offset-forest-deep" sizes="104px" />
         <blockquote className="mt-8 font-serif text-[1.8rem] italic leading-snug text-white sm:text-[2.2rem]">“{closingQuote.text}”</blockquote>
         <figcaption className="caps mt-5 text-[0.9rem] tracking-[0.22em] text-gold-light">— {closingQuote.cite}</figcaption>
       </figure>

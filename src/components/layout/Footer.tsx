@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { LogoMark } from "@/components/layout/LogoMark";
 import { ArrowUpRight } from "lucide-react";
 import { sections, utilityPages } from "@/content/nav";
 import { apps, contact, site, social } from "@/content/site";
@@ -10,12 +11,10 @@ export function Footer() {
     <footer className="relative mt-24 bg-forest-deep text-on-dark-muted">
       {/* Medallion straddling the top edge */}
       <div aria-hidden className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2">
-        <span className="relative block h-24 w-24 overflow-hidden rounded-full border-4 border-forest-deep ring-1 ring-gold/70">
-          <Image src="/media/portraits/ramana-mark.png" alt="" fill sizes="96px" className="object-cover" />
-        </span>
+        <LogoMark className="h-[120px] border-4 border-forest-deep" ring="ring-1 ring-gold/70" sizes="96px" />
       </div>
 
-      <div className="container-page pb-10 pt-20">
+      <div className="container-page pb-10 pt-24">
         <p className="caps text-center text-[1.35rem] tracking-[0.16em] text-gold-light sm:text-[1.7rem]">{site.mantra}</p>
         <div aria-hidden className="ornament mx-auto mt-6 max-w-xs text-gold-light">
           <span className="h-2 w-2 rotate-45 bg-current" />
