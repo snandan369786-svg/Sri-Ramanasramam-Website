@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+/* ── Brand tokens: green and white ─────────────────────────────────────────
+   Every text colour below meets WCAG AA (4.5:1) on the background it is used on. */
+@theme {
+  --color-white: #ffffff;
+  --color-paper: #f6faf7; /* soft white with a hint of green */
+  --color-mist: #e8f1eb;
+  --color-leaf-light: #cfe3d6;
+  --color-forest: #1d5a3c; /* main green: 7.9:1 on white */
+  --color-forest-deep: #123a27; /* dark sections */
+  --color-forest-soft: #2c7550;
+  --color-gold: #b8913f; /* decorative only */
+  --color-gold-ink: #7a5a1c; /* gold text on light: 6.2:1 */
+  --color-gold-light: #ecd497; /* gold text on dark green: 9:1 */
+  --color-ink: #17211b;
+  --color-muted: #435249; /* 8.3:1 on white */
+  --color-line: #d3e1d8;
+  --color-on-dark: #f3f8f4;
+  --color-on-dark-muted: #c9dcd0; /* 9.6:1 on forest-deep */
+
+  --font-serif: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-body), "Inter", system-ui, sans-serif;
+}
+
+/* ── Accessibility preferences (set from the Accessibility panel) ───────── */
+html[data-text="large"] {
+  font-size: 112.5%;
+}
+html[data-text="larger"] {
+  font-size: 128%;
+}
+
+/* With bigger text the full menu bar needs more room: use the Menu button
+   until the screen is very wide. (Unlayered, so it overrides utilities.) */
+@media (max-width: 1535.98px) {
+  html[data-text] .nav-desktop {
+    display: none;
+  }
+  html[data-text] .nav-toggle {
+    display: inline-flex;
+  }
+  html[data-text] #mobile-menu:not([hidden]) {
+    display: block;
+  }
+}
+
+html[data-contrast="high"] {
+  --color-paper: #ffffff;
+  --color-mist: #ffffff;
+  --color-forest: #0a3a22;
+  --color-forest-deep: #000000;
+  --color-forest-soft: #0a3a22;
+  --color-gold-ink: #3d2a00;
+  --color-gold-light: #ffe28a;
+  --color-ink: #000000;
+  --color-muted: #000000;
+  --color-line: #1d1d1d;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #ffffff;
+}
+html[data-contrast="high"] img {
+  filter: contrast(1.05);
+}
+html[data-contrast="high"] .soft-shadow {
+  box-shadow: none !important;
+  outline: 2px solid var(--color-ink);
+}
+
+html[data-links="underline"] main a,
+html[data-links="underline"] footer a,
+html[data-contrast="high"] main a,
+html[data-contrast="high"] footer a {
+  text-decoration-line: underline !important;
+  text-underline-offset: 0.2em;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-variant-numeric: lining-nums;
+  }
+
+  ::selection {
+    background: var(--color-leaf-light);
+    color: var(--color-forest-deep);
+  }
+
+  /* Strong, always-visible keyboard focus ring (two-tone so it shows on any background) */
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px rgba(18, 58, 39, 0.35);
+    border-radius: 4px;
+  }
+
+  dialog::backdrop {
+    background: rgba(6, 22, 14, 0.86);
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .display {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1.08;
+  }
+
+  .link {
+    color: var(--color-forest);
+    font-weight: 600;
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-forest) 40%, transparent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color 0.2s;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .soft-shadow {
+    box-shadow:
+      0 1px 2px rgba(18, 58, 39, 0.06),
+      0 12px 32px -12px rgba(18, 58, 39, 0.18);
+  }
+}
+
+/* Gentle entrance. Opacity is never animated, so content is always readable
+   even if animations are paused or never run. */
+@keyframes fade-up {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-up {
+  animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+dialog[open] .dialog-panel {
+  animation: dialog-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Motion off — from the system setting or the Accessibility panel */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+html[data-motion="reduce"] {
+  scroll-behavior: auto;
+}
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
