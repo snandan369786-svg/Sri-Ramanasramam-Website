@@ -4,6 +4,7 @@ import { site } from "@/content/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { VideoProvider } from "@/components/video/VideoProvider";
+import { Sevaka } from "@/components/sevaka/Sevaka";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
@@ -98,6 +99,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <Sevaka />
         </VideoProvider>
       </body>
     </html>

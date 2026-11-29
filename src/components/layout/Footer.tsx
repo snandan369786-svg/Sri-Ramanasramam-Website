@@ -3,7 +3,7 @@ import Link from "next/link";
 import { LogoMark } from "@/components/layout/LogoMark";
 import { ArrowUpRight } from "lucide-react";
 import { sections, utilityPages } from "@/content/nav";
-import { apps, contact, site, social } from "@/content/site";
+import { apps, contact, dispensary, site, social } from "@/content/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -20,7 +20,7 @@ export function Footer() {
           <span className="h-2 w-2 rotate-45 bg-current" />
         </div>
 
-        <nav aria-label="Footer" className="mt-14 grid gap-10 sm:grid-cols-3 lg:grid-cols-6">
+        <nav aria-label="Footer" className="mt-14 grid grid-cols-2 gap-10 sm:grid-cols-4 lg:grid-cols-7">
           {sections.map((s) => (
             <div key={s.key}>
               <h2 className="caps text-[0.95rem] tracking-[0.14em] text-on-dark">
@@ -39,6 +39,23 @@ export function Footer() {
               </ul>
             </div>
           ))}
+                  {/* The Dispensary has its own website */}
+          <div>
+            <h2 className="caps text-[0.95rem] tracking-[0.14em] text-on-dark">
+              <a href={dispensary.href} className="hover:text-gold-light">
+                {dispensary.title}
+              </a>
+            </h2>
+            <ul className="mt-4 space-y-1.5 text-[0.95rem]">
+              {dispensary.links.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className="inline-block py-0.5 hover:text-on-dark hover:underline">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </nav>
 
         <div className="mt-14 grid gap-10 border-t border-white/15 pt-12 md:grid-cols-3">

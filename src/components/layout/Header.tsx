@@ -8,10 +8,10 @@ import { LogoMark } from "@/components/layout/LogoMark";
 import { AccessibilityMenu } from "@/components/layout/AccessibilityMenu";
 import { SearchDialog } from "@/components/layout/SearchDialog";
 import { sections } from "@/content/nav";
-import { site } from "@/content/site";
+import { dispensary, site } from "@/content/site";
 
-const left = sections.slice(0, 3);
-const right = sections.slice(3);
+const left = sections.slice(0, 4);
+const right = sections.slice(4);
 
 /**
  * HEADER — no menu button: the six sections are always visible in a centred
@@ -82,6 +82,21 @@ export function Header() {
       </li>
     );
   };
+
+  /** The Dispensary has its own website: clicking the tab goes straight there */
+  const DispensaryTab = ({ compact = false }: { compact?: boolean }) => (
+    <li className="shrink-0">
+      <a
+        href={dispensary.href}
+        className={`caps relative inline-flex min-h-12 items-center tracking-[0.14em] text-muted transition-colors hover:text-forest-deep ${
+          compact ? "px-3.5 text-[0.8rem]" : "px-3 text-[0.82rem] 2xl:px-4"
+        }`}
+      >
+        {dispensary.title}
+        <span className="sr-only"> (Sri Ramanasramam Dispensary website)</span>
+      </a>
+    </li>
+  );
 
   return (
     <>
@@ -154,6 +169,7 @@ export function Header() {
             {right.map((s) => (
               <Tab key={s.key} s={s} />
             ))}
+            <DispensaryTab />
           </ul>
         </nav>
 
@@ -172,6 +188,7 @@ export function Header() {
                 {sections.map((s) => (
                   <Tab key={s.key} s={s} compact />
                 ))}
+                <DispensaryTab compact />
               </ul>
             </div>
             {/* Soft edges hint that the bar scrolls on narrow screens */}

@@ -68,3 +68,20 @@ export const social = [
   { label: "Facebook", href: "https://www.facebook.com/SriRamanaMaharshi" },
   { label: "Instagram", href: "https://www.instagram.com/sriramanasramam/" },
 ];
+
+/** Sri Ramanasramam Dispensary — its own website, linked from the header tab bar and footer */
+const DISPENSARY = "https://ramanasramam-dispensary.vercel.app";
+export const dispensary = {
+  title: "Dispensary",
+  href: `${DISPENSARY}/`,
+  strap: "Free medical care for the community",
+  links: [
+    { label: "About the Dispensary", href: `${DISPENSARY}/#about` },
+    { label: "Our History", href: `${DISPENSARY}/history` },
+    { label: "Medical Services", href: `${DISPENSARY}/#services` },
+    { label: "Our Doctors", href: `${DISPENSARY}/#doctors` },
+    { label: "Health Atlas", href: `${DISPENSARY}/health-atlas` },
+    { label: "Visit & Timings", href: `${DISPENSARY}/#visit` },
+    { label: "Contact", href: `${DISPENSARY}/contact` },
+  ],
+};

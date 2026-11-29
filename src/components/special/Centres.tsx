@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Mail, MapPin, Phone, Search } from "lucide-react";
 import type { Block, Page } from "@/lib/content";
 import { Linked } from "@/components/content/Blocks";
@@ -102,6 +102,12 @@ export function Centres({ page }: { page: Page }) {
   const { intro, regions } = useMemo(() => parse(page.blocks), [page.blocks]);
   const [region, setRegion] = useState("All");
   const [q, setQ] = useState("");
+
+  // A town can be passed in the address, e.g. /satsangh/centres?q=chicago (used by Sevaka)
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get("q");
+    if (fromUrl) setQ(fromUrl);
+  }, []);
 
   const shown = regions
     .filter((r) => region === "All" || r.name === region)

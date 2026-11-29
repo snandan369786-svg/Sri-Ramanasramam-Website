@@ -5,47 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CornerDownLeft, Search, X } from "lucide-react";
 import type { SearchDoc } from "@/lib/content";
-
-let cache: SearchDoc[] | null = null;
-
-function norm(s: string) {
-  return s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "");
-}
-
-type Hit = SearchDoc & { score: number; snippet: string };
-
-function search(docs: SearchDoc[], q: string): Hit[] {
-  const terms = norm(q).split(/\s+/).filter((t) => t.length > 1);
-  if (!terms.length) return [];
-  const hits: Hit[] = [];
-  for (const d of docs) {
-    const title = norm(d.title);
-    const blurb = norm(d.blurb);
-    const text = norm(d.text);
-    let score = 0;
-    let all = true;
-    for (const t of terms) {
-      const inTitle = title.includes(t);
-      const inBlurb = blurb.includes(t);
-      const count = text.split(t).length - 1;
-      if (!inTitle && !inBlurb && !count) {
-        all = false;
-        break;
-      }
-      score += (inTitle ? 12 : 0) + (title.startsWith(t) ? 6 : 0) + (inBlurb ? 4 : 0) + Math.min(count, 8);
-    }
-    if (!all) continue;
-    // snippet around the first term in the body
-    const i = text.indexOf(terms[0]);
-    const snippet =
-      i >= 0 ? (i > 60 ? "…" : "") + d.text.slice(Math.max(0, i - 60), i + 120).trim() + "…" : d.blurb;
-    hits.push({ ...d, score, snippet });
-  }
-  return hits.sort((a, b) => b.score - a.score).slice(0, 20);
-}
+import { loadIndex, norm, search } from "@/lib/search";
 
 function Highlight({ text, q }: { text: string; q: string }) {
   const terms = norm(q).split(/\s+/).filter((t) => t.length > 1);
@@ -72,7 +32,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
   const ref = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
-  const [docs, setDocs] = useState<SearchDoc[] | null>(cache);
+  const [docs, setDocs] = useState<SearchDoc[] | null>(null);
   const [q, setQ] = useState("");
   const [active, setActive] = useState(0);
 
@@ -83,15 +43,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
       d.showModal();
       document.documentElement.style.overflow = "hidden";
       setTimeout(() => inputRef.current?.focus(), 0);
-      if (!cache) {
-        fetch("/search-index.json")
-          .then((r) => r.json())
-          .then((j: SearchDoc[]) => {
-            cache = j;
-            setDocs(j);
-          })
-          .catch(() => setDocs([]));
-      }
+      loadIndex().then(setDocs);
     } else if (!open && d.open) d.close();
   }, [open]);
 
