@@ -113,7 +113,7 @@ def alt_from_name(path):
 
 SPEAKER = re.compile(r"^(D\.?\s*:|D\s*:|M\.?\s*:|M\s*:|B\s*:|Bh\.\s*|Ch\.\s*|Yoganatha\w*\s*:|Bhagavan\s*:)\s*", re.I)
 SPEAKER_NAMES = {"d": "Devotee", "m": "Maharshi", "b": "Bhagavan", "bh": "Bhagavan", "ch": "Chadwick", "bhagavan": "Bhagavan"}
-DROP_TEXT = {"audio", "download", "play online", "play on", "lyrics", "tamil", "english", "telugu", "00:00", "sanskrit", "place", "contact", "timeline", "pdf"}
+DROP_TEXT = {"alternative players", "audio", "download", "play online", "play on", "lyrics", "tamil", "english", "telugu", "00:00", "sanskrit", "place", "contact", "timeline", "pdf"}
 
 # Spelling and formatting fixes for the old site's text
 CORRECTIONS = [
@@ -320,7 +320,9 @@ def convert(page):
                 out.append({"type": "dialogue", "lines": lines})
             i += 1
             continue
-        if t == "blockquote" or (len(text) > 80 and text[0] in "“\"”" ):
+        # A paragraph that merely opens with a quoted name ("Voice of Arunachala" is…) is not a quotation
+        opens_with_name = text[0] in "“\"" and re.search(r"[”\"]", text[1:40]) is not None
+        if t == "blockquote" or (len(text) > 80 and text[0] in "“\"”" and not opens_with_name):
             paras = [text]
             open_q = text[0] in "“\"" and not text.rstrip().endswith(("”", "\""))
             while open_q and i + 1 < len(blocks) and blocks[i + 1]["t"] in ("p", "div"):

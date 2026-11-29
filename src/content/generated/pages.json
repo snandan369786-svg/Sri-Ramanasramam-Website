@@ -20998,16 +20998,18 @@
   "description": "",
   "blocks": [
    {
-    "type": "quote",
-    "text": "Voice of Arunachala” is an Internet radio station broadcast from Sri Ramanasramam, Tiruvannamalai, India. Sri Ramana Maharshi has written a verse meaning, “This is Arunachala, the Ocean of Compassion, one thought of whom bestows liberation\". Arunachala Mahatmyam states that “Arunachala Hill is the center of the earth and the heart of Lord Siva”.\n\nThe purpose of this radio station is to play songs, sacred chants, commentaries and readings from the works of Sri Ramana Maharshi and other saints glorifying Arunachala. We hope to bring the atmosphere of the ashram within the earshot of listeners anywhere in the world. Listeners are welcome to send suggestions for the improvement of the program."
-   },
-   {
-    "type": "radio"
+    "type": "p",
+    "text": "“Voice of Arunachala” is an Internet radio station broadcast from Sri Ramanasramam, Tiruvannamalai, India. Sri Ramana Maharshi has written a verse meaning, “This is Arunachala, the Ocean of Compassion, one thought of whom bestows liberation\". Arunachala Mahatmyam states that “Arunachala Hill is the center of the earth and the heart of Lord Siva”.",
+    "links": [],
+    "lead": true
    },
    {
     "type": "p",
-    "text": "Alternative Players",
+    "text": "The purpose of this radio station is to play songs, sacred chants, commentaries and readings from the works of Sri Ramana Maharshi and other saints glorifying Arunachala. We hope to bring the atmosphere of the ashram within the earshot of listeners anywhere in the world. Listeners are welcome to send suggestions for the improvement of the program.",
     "links": []
+   },
+   {
+    "type": "radio"
    },
    {
     "type": "h",
@@ -26320,8 +26322,20 @@
     "links": []
    },
    {
-    "type": "quote",
-    "text": "The Marital Garland of Letters,” first and foremost of his hymns to Arunachala, came out in response to the prayers of his sadhu-devotees for some distinctive prayer songs that they could sing on their rounds for alms. Usually, when the Maharshi’s devotees went around singing well-known songs, the householders in the town knew that the food was being eaten by the Maharshi, and they gave large quantities of food, as opposed to a single morsel given to other groups of sadhus. Knowing this, a few unscrupulous men began to pose as the Ramana group and collect the food meant for them. To get over this difficulty, the need for a distinctive prayer song was felt. At first, the Maharshi composed a few lines with the refrain “Arunachala” and stopped. His devotees were waiting for the next lines, but nothing more came. One day, the Maharshi went around the hill alone. That day, the rest of the hymn, the “Marital Garland of Letters” (“Akshara Mana Malai”), was composed. The very name of the song, “Marital Garland of Letters,\" reveals its import: the bride is the individual soul, and the bridegroom is Lord Arunachala. Those who sing or even listen to this hymn are overwhelmed with joy. The Maharshi once humorously remarked that this hymn has fed us for many years.\n\nThe “Eleven Stanzas” and the “Eight Stanzas” came next. One day, the Tamil words ‘Karunai-yaal Ennai Aanda Nee’ meaning ‘You who claimed me with compassion’ started reverberating in the Maharshi’s heart frequently. He tried several times to ignore them, but they would not go away. Again and again, the words persisted, until at last he gave in and wrote them down. After the first words were written, the stream began to flow, and both the “Eleven Stanzas” and the “Eight Stanzas” came into being. While the “Eleven Stanzas” is an appeal for Divine Grace, the Eight Stanzas explain in full the significance of Arunachala as Absolute Existence, Consciousness, and Bliss.\n\nThe Maharshi explains the genesis of the “Eight Stanzas” in the following way: “The next day, I started out to go around the hill. Palaniswami was walking behind me with a pencil and paper. That day, before I got back to Virupaksha, I wrote six of the eight verses. The next day, Narayana Reddi came. Palaniswami told him about the poems, and he said, ‘Give them to me at once, and I will go and get them printed.’ He had already published some books. When he insisted on taking the poems, I told him he could do so and could publish the first eleven verses as one form of poem. The remaining six verses were in a different meter. To complete the “Eight Stanzas,” I at once composed two more stanzas, and he took all the nineteen verses with him to get them published. These two poems shine as a divinely inspired commentary on truth that inspires and instructs seekers."
+    "type": "p",
+    "text": "“The Marital Garland of Letters,” first and foremost of his hymns to Arunachala, came out in response to the prayers of his sadhu-devotees for some distinctive prayer songs that they could sing on their rounds for alms. Usually, when the Maharshi’s devotees went around singing well-known songs, the householders in the town knew that the food was being eaten by the Maharshi, and they gave large quantities of food, as opposed to a single morsel given to other groups of sadhus. Knowing this, a few unscrupulous men began to pose as the Ramana group and collect the food meant for them. To get over this difficulty, the need for a distinctive prayer song was felt. At first, the Maharshi composed a few lines with the refrain “Arunachala” and stopped. His devotees were waiting for the next lines, but nothing more came. One day, the Maharshi went around the hill alone. That day, the rest of the hymn, the “Marital Garland of Letters” (“Akshara Mana Malai”), was composed. The very name of the song, “Marital Garland of Letters,\" reveals its import: the bride is the individual soul, and the bridegroom is Lord Arunachala. Those who sing or even listen to this hymn are overwhelmed with joy. The Maharshi once humorously remarked that this hymn has fed us for many years.",
+    "links": [],
+    "lead": true
+   },
+   {
+    "type": "p",
+    "text": "The “Eleven Stanzas” and the “Eight Stanzas” came next. One day, the Tamil words ‘Karunai-yaal Ennai Aanda Nee’ meaning ‘You who claimed me with compassion’ started reverberating in the Maharshi’s heart frequently. He tried several times to ignore them, but they would not go away. Again and again, the words persisted, until at last he gave in and wrote them down. After the first words were written, the stream began to flow, and both the “Eleven Stanzas” and the “Eight Stanzas” came into being. While the “Eleven Stanzas” is an appeal for Divine Grace, the Eight Stanzas explain in full the significance of Arunachala as Absolute Existence, Consciousness, and Bliss.",
+    "links": []
+   },
+   {
+    "type": "p",
+    "text": "The Maharshi explains the genesis of the “Eight Stanzas” in the following way: “The next day, I started out to go around the hill. Palaniswami was walking behind me with a pencil and paper. That day, before I got back to Virupaksha, I wrote six of the eight verses. The next day, Narayana Reddi came. Palaniswami told him about the poems, and he said, ‘Give them to me at once, and I will go and get them printed.’ He had already published some books. When he insisted on taking the poems, I told him he could do so and could publish the first eleven verses as one form of poem. The remaining six verses were in a different meter. To complete the “Eight Stanzas,” I at once composed two more stanzas, and he took all the nineteen verses with him to get them published. These two poems shine as a divinely inspired commentary on truth that inspires and instructs seekers.",
+    "links": []
    },
    {
     "type": "figure",
@@ -26333,8 +26347,7 @@
    {
     "type": "p",
     "text": "1. Look, there it stands, as if insentient. Mysterious is the way it works, beyond all human understanding. Since my unthinking childhood, the immensity of Arunachala has shone in my awareness. But even when I learned from someone that it was only Tiruvannamalai, I did not realize its meaning. When it stilled my mind and drew me to itself and I came near, I saw that it was absolute stillness.",
-    "links": [],
-    "lead": true
+    "links": []
    },
    {
     "type": "p",

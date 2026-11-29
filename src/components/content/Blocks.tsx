@@ -254,11 +254,36 @@ function FileLink({ text, href }: { text: string; href: string }) {
   );
 }
 
+/** A short paragraph that is nothing but an app-store link ("For Android") */
+function isStoreOnly(b: Block) {
+  return (
+    b.type === "p" &&
+    b.text.length < 40 &&
+    b.links.length > 0 &&
+    b.links.every((l) => /play\.google\.com|apps\.apple\.com/.test(l.href))
+  );
+}
+
+/** Runs of store-only paragraphs become a single row of App Store / Google Play badges */
+function groupStoreLinks(blocks: Block[]): (Block | { type: "stores"; urls: string[] })[] {
+  const out: (Block | { type: "stores"; urls: string[] })[] = [];
+  for (const b of blocks) {
+    if (isStoreOnly(b) && b.type === "p") {
+      const last = out[out.length - 1];
+      const urls = b.links.map((l) => l.href);
+      if (last && last.type === "stores") urls.forEach((u) => !last.urls.includes(u) && last.urls.push(u));
+      else out.push({ type: "stores", urls });
+    } else out.push(b);
+  }
+  return out;
+}
+
 export function Blocks({ blocks }: { blocks: Block[] }) {
   let firstFigure = true;
   return (
     <div className="reading">
-      {blocks.map((b, i) => {
+      {groupStoreLinks(blocks).map((b, i) => {
+        if (b.type === "stores") return <StoreBadges key={i} urls={b.urls} />;
         switch (b.type) {
           case "p": {
             if (isShout(b.text)) return <h3 key={i}>{titleCase(b.text)}</h3>;
