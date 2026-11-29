@@ -27,7 +27,11 @@ npm run build            # production build (stop the dev server first)
 
 Every page is built from `pages.json` by `src/app/(site)/[...slug]/page.tsx`. Pages with their own layouts (timeline, satsangh centres, audio library, publications, galleries, schedule, calendar, contact) are listed in `src/components/special/index.tsx`.
 
-## Site editor (for Ashram staff)
+## Ramana Seva Desk (staff changes with the President's approval)
+
+Staff propose changes on a separate private site, the President approves them, and the website publishes itself. It lives in [`desk/`](desk/README.md) and is deployed as its own Vercel project (Root Directory `desk`). See `desk/README.md` for setup.
+
+## Site editor (developer backup)
 
 Staff open **/keystatic** on the website, sign in with GitHub, change a form and press **Save**. Each save is a commit in this repository (with the person's name), and the host rebuilds the site in about a minute. Any change can be undone from the GitHub history.
 

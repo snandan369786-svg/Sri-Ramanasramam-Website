@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* Same green-and-white palette as the website. Text colours meet WCAG AA. */
+@theme {
+  --color-paper: #f6faf7;
+  --color-mist: #e8f1eb;
+  --color-forest: #1d5a3c;
+  --color-forest-deep: #123a27;
+  --color-gold: #b8913f;
+  --color-gold-ink: #7a5a1c;
+  --color-gold-pale: #f4ead2;
+  --color-ink: #17211b;
+  --color-muted: #435249;
+  --color-line: #d3e1d8;
+  --color-danger: #a12a1f;
+  --color-danger-pale: #fbecea;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-serif: var(--font-display), Georgia, serif;
+}
+
+html {
+  color-scheme: light;
+}
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+}
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+.btn {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0 1.25rem;
+  font-weight: 600;
+  transition: background-color 0.15s;
+}
+.btn-primary {
+  background: var(--color-forest);
+  color: white;
+}
+.btn-primary:hover {
+  background: var(--color-forest-deep);
+}
+.btn-ghost {
+  border: 1px solid var(--color-line);
+  background: white;
+  color: var(--color-forest-deep);
+}
+.btn-ghost:hover {
+  background: var(--color-mist);
+}
+.btn-danger {
+  border: 1px solid var(--color-danger);
+  background: white;
+  color: var(--color-danger);
+}
+.btn-danger:hover {
+  background: var(--color-danger-pale);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 0.6rem;
+  border: 1px solid #a9bfb1;
+  background: white;
+  padding: 0.5rem 0.75rem;
+  color: var(--color-ink);
+}
+.input:focus {
+  border-color: var(--color-forest);
+}
+.label {
+  display: block;
+  font-weight: 600;
+  color: var(--color-forest-deep);
+}
+.help {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+.card {
+  border-radius: 1rem;
+  border: 1px solid var(--color-line);
+  background: white;
+}
