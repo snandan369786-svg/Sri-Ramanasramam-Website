@@ -1,7 +1,7 @@
 {
-  "show": false,
+  "show": true,
   "tone": "info",
-  "text": "",
+  "text": "Namaste",
   "linkLabel": "",
   "linkHref": ""
 }
