@@ -8,7 +8,8 @@
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint src",
-    "hash-password": "node scripts/hash-password.mjs"
+    "hash-password": "node scripts/hash-password.mjs",
+    "check-password": "node scripts/check-password.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.70.0",

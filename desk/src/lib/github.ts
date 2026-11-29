@@ -14,11 +14,16 @@ import type { User } from "@/lib/auth";
 const API = process.env.GITHUB_API_URL || "https://api.github.com";
 
 function repo() {
-  const r = process.env.GITHUB_REPO;
-  if (!r || !/^[\w.-]+\/[\w.-]+$/.test(r)) throw new Error("GITHUB_REPO must be set, e.g. owner/name");
+  // Accept "owner/name", or a full GitHub address, with stray spaces or ".git"
+  const r = (process.env.GITHUB_REPO ?? "")
+    .trim()
+    .replace(/^https?:\/\/(www\.)?github\.com\//i, "")
+    .replace(/\.git$/i, "")
+    .replace(/\/+$/, "");
+  if (!/^[\w.-]+\/[\w.-]+$/.test(r)) throw new Error("GITHUB_REPO must be set, e.g. owner/name");
   return r;
 }
-const base = () => process.env.GITHUB_BRANCH || "main";
+const base = () => process.env.GITHUB_BRANCH?.trim() || "main";
 
 export class GitHubError extends Error {
   constructor(public status: number, message: string) {
@@ -27,7 +32,7 @@ export class GitHubError extends Error {
 }
 
 async function gh<T = unknown>(path: string, init: RequestInit = {}): Promise<T> {
-  const token = process.env.GITHUB_TOKEN;
+  const token = process.env.GITHUB_TOKEN?.trim();
   if (!token) throw new Error("GITHUB_TOKEN must be set");
   const res = await fetch(`${API}/repos/${repo()}${path}`, {
     ...init,
