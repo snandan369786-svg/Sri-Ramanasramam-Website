@@ -73,7 +73,7 @@ const jsonLd = {
 
 /* Applies saved accessibility preferences before the first paint, so the page
    never flashes at the wrong text size or contrast. */
-const prefsScript = `try{var p=JSON.parse(localStorage.getItem('a11y-prefs')||'{}'),d=document.documentElement;['text','contrast','motion','links'].forEach(function(k){if(p[k])d.setAttribute('data-'+k,p[k])})}catch(e){}`;
+const prefsScript = `document.documentElement.classList.add('js');try{var p=JSON.parse(localStorage.getItem('a11y-prefs')||'{}'),d=document.documentElement;['text','contrast','motion','links'].forEach(function(k){if(p[k])d.setAttribute('data-'+k,p[k])})}catch(e){}`;
 
 export default function RootLayout({
   children,
