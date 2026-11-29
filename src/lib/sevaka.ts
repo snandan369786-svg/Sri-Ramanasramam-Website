@@ -1,5 +1,6 @@
 import { answers, notFound, type SevakaLink } from "@/content/sevaka";
-import { daily, festivals } from "@/content/schedule";
+import { daily } from "@/content/schedule";
+import { formatDate, upcoming } from "@/lib/events";
 import { norm, search } from "@/lib/search";
 import type { SearchDoc } from "@/lib/content";
 
@@ -71,13 +72,9 @@ function nowText() {
 }
 
 function festivalText() {
-  const m = new Date().getMonth() + 1;
-  const ahead = (f: (typeof festivals)[number]) => Math.min(...f.months.map((x) => (x - m + 12) % 12));
-  const soon = festivals
-    .filter((f) => f.months.length)
-    .sort((a, b) => ahead(a) - ahead(b))
-    .slice(0, 3);
-  return `Coming up at the Ashram: ${soon.map((f) => `${f.name} (${f.when})`).join(", ")}. Exact dates follow the Tamil calendar and change each year — the calendar page has this year’s dates.`;
+  const next = upcoming(4);
+  if (!next.length) return "The Ashram will publish the next dates soon — please see the calendar page.";
+  return `Coming up at the Ashram: ${next.map((e) => `${e.name} on ${formatDate(e.date, { weekday: "long", day: "numeric", month: "long" })}`).join("; ")}.`;
 }
 
 /* ── Reply ────────────────────────────────────────────────────────────── */

@@ -1,0 +1,74 @@
+{
+  "email": "ashram@gururamana.org",
+  "phone": "+91 4175 237200",
+  "president": {
+    "name": "Dr Anand (Venkat S. Ramanan)",
+    "title": "President"
+  },
+  "address": [
+    "Sri Ramanasramam P.O.",
+    "Tiruvannamalai, Tamil Nadu 606 603",
+    "India"
+  ],
+  "phones": [
+    {
+      "label": "General",
+      "numbers": [
+        "+91 4175 237200",
+        "+91 4175 237400",
+        "+91 4175 236624"
+      ]
+    },
+    {
+      "label": "Accommodation",
+      "numbers": [
+        "+91 4175 236624",
+        "+91 73390 19221"
+      ]
+    },
+    {
+      "label": "Mobile",
+      "numbers": [
+        "+91 92449 37292"
+      ]
+    }
+  ],
+  "emails": [
+    {
+      "label": "General enquiries",
+      "address": "ashram@gururamana.org"
+    },
+    {
+      "label": "Accommodation",
+      "address": "stay@gururamana.org"
+    },
+    {
+      "label": "Donations",
+      "address": "donations@gururamana.org"
+    },
+    {
+      "label": "Accounts",
+      "address": "accounts@gururamana.org"
+    },
+    {
+      "label": "Bookstore",
+      "address": "bookstore@gururamana.org"
+    },
+    {
+      "label": "Publications",
+      "address": "publications@gururamana.org"
+    },
+    {
+      "label": "Saranagati newsletter",
+      "address": "saranagati@gururamana.org"
+    },
+    {
+      "label": "Website & IT support",
+      "address": "itsupport@gururamana.org"
+    }
+  ],
+  "accommodationHours": [
+    "7:30 am – 12:30 pm (IST)",
+    "2:00 pm – 6:30 pm (IST)"
+  ]
+}

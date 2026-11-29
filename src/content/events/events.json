@@ -1,0 +1,249 @@
+{
+  "events": [
+    {
+      "date": "2025-12-31",
+      "name": "Lucy Ma",
+      "kind": "devotee"
+    },
+    {
+      "date": "2026-01-03",
+      "name": "Punarvasu",
+      "kind": "punarvasu"
+    },
+    {
+      "date": "2026-01-04",
+      "name": "Bhagavan’s 146th Jayanti",
+      "kind": "festival"
+    },
+    {
+      "date": "2026-01-12",
+      "name": "Sivaprakasam Pillai Day",
+      "kind": "devotee"
+    },
+    {
+      "date": "2026-01-14",
+      "name": "Ramaswam Pillai Day",
+      "kind": "devotee"
+    },
+    {
+      "date": "2026-01-31",
+      "name": "Punarvasu",
+      "kind": "punarvasu"
+    },
+    {
+      "date": "2026-02-01",
+      "name": "Chinnaswamigal Aradhana",
+      "kind": "devotee"
+    },
+    {
+      "date": "2026-02-12",
+      "name": "Munagala Venkataramaiah Day",
+      "kind": "devotee"
+    },
+    {
+      "date": "2026-02-15",
+      "name": "Maha Sivaratri",
+      "kind": "festival"
+    },
+    {
+      "date": "2026-02-28",
+      "name": "Punarvasu",
+      "kind": "punarvasu"
+    },
+    {
+      "date": "2026-03-08",
+      "name": "Sundaram Iyer Day",
+      "kind": "devotee"
+    },
+    {
+      "date": "2026-03-19",
+      "name": "Telugu New Year",
+      "kind": "festival"
+    },
+    {
+      "date": "2026-03-20",
+      "name": "Sri Vidya Havan",
+      "kind": "festival"
+    },
+    {
+      "date": "2026-03-27",
+      "name": "Punarvasu",
+      "kind": "punarvasu"
+    },
+    {
+      "date": "2026-03-27",
+      "name": "Sri Rama Navami",
+      "kind": "festival"
+    },
+    {
+      "date": "2026-04-12",
+      "name": "Swathi R",
+      "kind": "devotee"
+    },
+    {
+      "date": "2026-04-14",
+      "name": "Bhagavan Aradhana Day",
+      "kind": "festival"
+    },
+    {
+      "date": "2026-04-14",
+      "name": "Tamil New Year",
+      "kind": "festival"
+    },
+    {
+      "date": "2026-04-15",
+      "name": "Bhagavan’s 76th Aradhana",
+      "kind": "festival"
+    },
+    {
+      "date": "2026-04-17",
+      "name": "Sadhu Arunachala (Major A W Chadwick) Day",
+      "kind": "devotee"
+    },
+    {
+      "date": "2026-04-23",
+      "name": "Punarvasu",
+      "kind": "punarvasu"
+    },
+    {
+      "date": "2026-05-20",
+      "name": "Punarvasu",
+      "kind": "punarvasu"
+    },
+    {
+      "date": "2026-06-09",
+      "name": "Maha Puja",
+      "kind": "festival"
+    },
+    {
+      "date": "2026-06-17",
+      "name": "Punarvasu",
+      "kind": "punarvasu"
+    },
+    {
+      "date": "2026-06-26",
+      "name": "Cow Lakshmi Day",
+      "kind": "devotee"
+    },
+    {
+      "date": "2026-07-14",
+      "name": "Punarvasu",
+      "kind": "punarvasu"
+    },
+    {
+      "date": "2026-07-23",
+      "name": "H C Khanna Day",
+      "kind": "devotee"
+    },
+    {
+      "date": "2026-07-25",
+      "name": "Kavya Kanta Ganapati Muni Day",
+      "kind": "devotee"
+    },
+    {
+      "date": "2026-07-29",
+      "name": "Guru Poornima",
+      "kind": "festival"
+    },
+    {
+      "date": "2026-08-07",
+      "name": "Kunju Swami",
+      "kind": "devotee"
+    },
+    {
+      "date": "2026-08-11",
+      "name": "Punarvasu",
+      "kind": "punarvasu"
+    },
+    {
+      "date": "2026-09-01",
+      "name": "Bhagavan’s Advent Day",
+      "kind": "festival"
+    },
+    {
+      "date": "2026-09-07",
+      "name": "Punarvasu",
+      "kind": "punarvasu"
+    },
+    {
+      "date": "2026-09-10",
+      "name": "Muruganar Day",
+      "kind": "devotee"
+    },
+    {
+      "date": "2026-10-04",
+      "name": "Punarvasu",
+      "kind": "punarvasu"
+    },
+    {
+      "date": "2026-10-11",
+      "name": "Navaratri Festival commences",
+      "kind": "festival"
+    },
+    {
+      "date": "2026-10-20",
+      "name": "Saraswati Puja",
+      "kind": "festival"
+    },
+    {
+      "date": "2026-10-21",
+      "name": "Vijayadasami",
+      "kind": "festival"
+    },
+    {
+      "date": "2026-10-22",
+      "name": "Viswanatha Swami Day",
+      "kind": "devotee"
+    },
+    {
+      "date": "2026-10-31",
+      "name": "Punarvasu",
+      "kind": "punarvasu"
+    },
+    {
+      "date": "2026-11-08",
+      "name": "Deepavali",
+      "kind": "festival"
+    },
+    {
+      "date": "2026-11-09",
+      "name": "Annamalaiswami Day",
+      "kind": "devotee"
+    },
+    {
+      "date": "2026-11-15",
+      "name": "Karthigai Festival commences",
+      "kind": "festival"
+    },
+    {
+      "date": "2026-11-24",
+      "name": "Deepam",
+      "kind": "festival"
+    },
+    {
+      "date": "2026-11-28",
+      "name": "Punarvasu",
+      "kind": "punarvasu"
+    },
+    {
+      "date": "2026-12-25",
+      "name": "Bhagavan’s 147th Jayanti",
+      "kind": "festival"
+    },
+    {
+      "date": "2026-12-25",
+      "name": "Punarvasu",
+      "kind": "punarvasu"
+    },
+    {
+      "date": "2026-12-26",
+      "name": "Swami Ramanananda",
+      "kind": "devotee"
+    },
+    {
+      "date": "2026-12-31",
+      "name": "Lucy Ma Day",
+      "kind": "devotee"
+    }
+  ]
+}

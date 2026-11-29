@@ -18,6 +18,8 @@ export type NavSection = {
   href: string;
   /** Short strapline shown on the section landing page and the full menu */
   strap: string;
+  /** Heading above the section's page cards (defaults to "Explore <title>") */
+  exploreTitle?: string;
   image: string;
   pages: NavPage[];
 };
@@ -28,6 +30,7 @@ export const sections: NavSection[] = [
     title: "Bhagavan",
     href: "/bhagavan",
     strap: "The life of Sri Ramana Maharshi, the Sage of Arunachala",
+    exploreTitle: "Explore Bhagavan’s Experiences",
     image: "/media/portraits/ramana-portrait.jpg",
     pages: [
       { title: "Sri Ramana Maharshi", href: "/bhagavan", blurb: "An introduction to the Sage of Arunachala", from: ["/Bhagavan/Ramana-Mahrshi", "/RamanaMaharshi/Ramana-Mahrshi"] },

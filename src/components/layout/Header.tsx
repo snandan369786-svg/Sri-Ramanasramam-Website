@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Mail, Phone, Search } from "lucide-react";
+import { Languages, Mail, Phone, Search } from "lucide-react";
 import { LogoMark } from "@/components/layout/LogoMark";
 import { AccessibilityMenu } from "@/components/layout/AccessibilityMenu";
 import { SearchDialog } from "@/components/layout/SearchDialog";
 import { sections } from "@/content/nav";
 import { dispensary, site } from "@/content/site";
+import { ENGLISH_OF, TAMIL_OF } from "@/content/languages";
 
 /** Quiet, matching buttons for the top strip (44px tall tap area) */
 const STRIP_BUTTON =
@@ -137,6 +138,19 @@ export function Header() {
           </p>
 
           <div className="flex items-center justify-end">
+            {pathname === "/ta" || pathname.startsWith("/ta/") ? (
+              <Link href={ENGLISH_OF[pathname] ?? "/"} lang="en" hrefLang="en" className={STRIP_BUTTON}>
+                <Languages aria-hidden className="h-[16px] w-[16px] text-gold-light" />
+                English
+              </Link>
+            ) : (
+              <Link href={TAMIL_OF[pathname] ?? "/ta"} lang="ta" hrefLang="ta" className={STRIP_BUTTON}>
+                <Languages aria-hidden className="h-[16px] w-[16px] text-gold-light" />
+                தமிழ்
+                <span className="sr-only" lang="en"> (Tamil{TAMIL_OF[pathname] ? " version of this page" : " pages"})</span>
+              </Link>
+            )}
+            <span aria-hidden className="mx-1 h-4 w-px bg-white/20" />
             <button type="button" onClick={() => setSearchOpen(true)} aria-haspopup="dialog" className={STRIP_BUTTON}>
               <Search aria-hidden className="h-[16px] w-[16px] text-gold-light" />
               <span className="hidden min-[420px]:inline">Search</span>

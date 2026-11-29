@@ -1,0 +1,158 @@
+{
+  "daily": [
+    {
+      "time": "05:30",
+      "title": "Ashram opens",
+      "place": "",
+      "guestsOnly": false,
+      "until": ""
+    },
+    {
+      "time": "06:00",
+      "title": "Chanting of Aksharamanamalai",
+      "place": "New Hall",
+      "guestsOnly": false,
+      "until": ""
+    },
+    {
+      "time": "06:45",
+      "title": "Chanting and milk offering to Bhagavan",
+      "place": "Samadhi Hall",
+      "guestsOnly": false,
+      "until": ""
+    },
+    {
+      "time": "07:00",
+      "title": "Breakfast",
+      "place": "Dining Hall",
+      "guestsOnly": true,
+      "until": ""
+    },
+    {
+      "time": "08:00",
+      "title": "Chanting of the Vedas",
+      "place": "Before Bhagavan’s Shrine",
+      "guestsOnly": false,
+      "until": ""
+    },
+    {
+      "time": "09:00",
+      "title": "Puja at Bhagavan’s Shrine, then at Mother’s Shrine",
+      "place": "",
+      "guestsOnly": false,
+      "until": ""
+    },
+    {
+      "time": "09:45",
+      "title": "Narayana Seva (feeding of sadhus)",
+      "place": "",
+      "guestsOnly": false,
+      "until": ""
+    },
+    {
+      "time": "11:00",
+      "title": "Mother’s Shrine and Samadhi Hall close",
+      "place": "",
+      "guestsOnly": false,
+      "until": "14:00"
+    },
+    {
+      "time": "11:30",
+      "title": "Lunch",
+      "place": "Dining Hall",
+      "guestsOnly": true,
+      "until": ""
+    },
+    {
+      "time": "14:00",
+      "title": "Shrines reopen",
+      "place": "",
+      "guestsOnly": false,
+      "until": ""
+    },
+    {
+      "time": "16:00",
+      "title": "Tea or hot milk",
+      "place": "Dining Hall",
+      "guestsOnly": true,
+      "until": ""
+    },
+    {
+      "time": "16:00",
+      "title": "Reading in Tamil",
+      "place": "Reading Hall",
+      "guestsOnly": false,
+      "until": ""
+    },
+    {
+      "time": "16:30",
+      "title": "Reading in English",
+      "place": "Reading Hall",
+      "guestsOnly": false,
+      "until": ""
+    },
+    {
+      "time": "17:00",
+      "title": "Chanting of the Vedas, then puja at both shrines",
+      "place": "Before Bhagavan’s Shrine",
+      "guestsOnly": false,
+      "until": ""
+    },
+    {
+      "time": "18:00",
+      "title": "Tamil Parayana (Monday – Saturday)",
+      "place": "",
+      "guestsOnly": false,
+      "until": ""
+    },
+    {
+      "time": "19:00",
+      "title": "Dinner",
+      "place": "Dining Hall",
+      "guestsOnly": true,
+      "until": ""
+    },
+    {
+      "time": "20:30",
+      "title": "Ashram closes",
+      "place": "",
+      "guestsOnly": false,
+      "until": ""
+    }
+  ],
+  "facilities": [
+    {
+      "name": "Ashram and shrines",
+      "hours": "5:30 am – 11:00 am · 2:00 pm – 8:30 pm"
+    },
+    {
+      "name": "Meditation Hall",
+      "hours": "4:00 am – 12:30 pm · 2:00 pm – 9:00 pm"
+    },
+    {
+      "name": "Bookstall",
+      "hours": "8:00 am – 11:30 am · 2:30 pm – 6:00 pm"
+    },
+    {
+      "name": "Accommodation Office",
+      "hours": "7:30 am – 12:30 pm · 2:00 pm – 6:30 pm"
+    },
+    {
+      "name": "Cashier / Accounts",
+      "hours": "7:30 am – 12:30 pm · 2:00 pm – 5:30 pm"
+    },
+    {
+      "name": "Library",
+      "hours": "8:30 am – 11:00 am · 2:00 pm – 5:00 pm"
+    },
+    {
+      "name": "Free Dispensary",
+      "hours": "8:00 am – 11:00 am (closed Sunday)"
+    },
+    {
+      "name": "Skandashram & Virupaksha Cave",
+      "hours": "8:30 am – 4:30 pm (1.5 km climb)"
+    }
+  ],
+  "note": "Meals are for registered guests and invitees only — please line up 10 minutes early. The schedule changes on special days such as Aradhana, Jayanti, Deepam, full moon and eclipses."
+}

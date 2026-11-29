@@ -118,6 +118,7 @@ DROP_TEXT = {"sri venkat", "alternative players", "audio", "download", "play onl
 # Spelling and formatting fixes for the old site's text
 CORRECTIONS = [
     (r"Panaromic", "Panoramic"),
+    (r"retired chief justice of Travancore", "retired Chief Justice of Travancore"),
     (r"Othe`r", "Other"),
     (r"\bIphone\b", "iPhone"),
     (r"Serios devotees", "Serious devotees"),
@@ -149,6 +150,17 @@ def links_of(b):
         if txt and len(txt) > 1:
             out.append({"text": txt, "href": fix_href(l["href"])})
     return out
+
+# Long quotations that the old site styled as headings: "…” – Name, role
+QUOTE_HEADING = re.compile(r'^[“”"]\s*(?P<q>.{120,}?)[”"]\s*[–—-]\s*(?P<cite>[^“”"]{3,120})$', re.S)
+
+def quote_from_heading(blk):
+    if blk["type"] != "h":
+        return blk
+    m = QUOTE_HEADING.match(blk["text"].strip())
+    if not m:
+        return blk
+    return {"type": "quote", "text": m.group("q").strip(), "cite": m.group("cite").strip()}
 
 def convert(page):
     blocks = page["blocks"]
@@ -340,6 +352,7 @@ def convert(page):
             continue
         out.append({"type": "p", "text": text, "links": links_of(b)})
         i += 1
+    out = [quote_from_heading(blk) for blk in out]
     # first real paragraph gets a drop cap
     for blk in out:
         if blk["type"] == "p" and len(blk["text"]) > 160:

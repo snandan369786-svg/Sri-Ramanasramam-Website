@@ -1,7 +1,6 @@
 import type { Page } from "@/lib/content";
 import { allRoutes } from "@/lib/content";
 import { Blocks } from "@/components/content/Blocks";
-import { EmbeddedApp } from "@/components/media/EmbeddedApp";
 import { AudioIndex } from "./AudioIndex";
 import { BookGrid } from "./BookGrid";
 import { Centres } from "./Centres";
@@ -10,6 +9,7 @@ import { Festivals } from "./Festivals";
 import { Gallery } from "./Gallery";
 import { PhotosIndex } from "./PhotosIndex";
 import { DailySchedule } from "./Schedule";
+import { EventCalendar } from "./EventCalendar";
 
 type Special = { Component: (props: { page: Page }) => React.ReactNode; wide?: boolean };
 
@@ -24,19 +24,11 @@ function Activities({ page }: { page: Page }) {
 }
 
 function Calendar({ page }: { page: Page }) {
-  const app = page.blocks.find((b) => b.type === "external-app");
+  void page;
   return (
     <div className="space-y-16">
-      <Festivals heading="The year at the Ashram" />
-      {app && app.type === "external-app" && (
-        <section aria-labelledby="cal-title">
-          <h2 id="cal-title" className="caps text-[1.5rem] tracking-[0.1em] text-forest-deep">
-            This year’s dates
-          </h2>
-          <p className="mt-3 text-muted">Exact dates of events at Sri Ramanasramam, kept up to date by the Ashram office.</p>
-          <EmbeddedApp src={app.src} kind="calendar" title="Calendar of events at Sri Ramanasramam" />
-        </section>
-      )}
+      <EventCalendar />
+      <Festivals heading="The festivals of the year" />
     </div>
   );
 }

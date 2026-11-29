@@ -323,7 +323,14 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
                 <div className="space-y-4 italic">
                   <Paragraphs text={b.text} />
                 </div>
-                {b.cite && <footer className="mt-3 text-base not-italic text-gold-ink">— {b.cite}</footer>}
+                {b.cite && (
+                  <footer className="mt-5 border-t border-gold/30 pt-4 font-sans text-base not-italic">
+                    <cite className="not-italic">
+                      <span className="font-semibold text-forest-deep">— {b.cite.split(",")[0]}</span>
+                      {b.cite.includes(",") && <span className="block pl-4 text-[0.95rem] text-muted">{b.cite.slice(b.cite.indexOf(",") + 1).trim()}</span>}
+                    </cite>
+                  </footer>
+                )}
               </blockquote>
             );
           case "dialogue":

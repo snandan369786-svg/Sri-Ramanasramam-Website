@@ -1,3 +1,5 @@
+import contactJson from "@/content/editable/contact.json";
+
 /**
  * Site-wide details: contact information, featured media and the few services
  * that run on their own systems (accommodation booking, online bookstore…).
@@ -7,35 +9,26 @@
  *  Change this if the media library moves to a new host. */
 export const MEDIA_HOST = "https://www.gururamana.org";
 
+/* Contact details live in src/content/editable/contact.json, which Ashram
+   staff can change in the site editor (/keystatic). */
+const telHref = (n: string) => "tel:" + n.replace(/[^\d+]/g, "");
+
 export const site = {
   name: "Sri Ramanasramam",
   mantra: "Om Namo Bhagavate Sri Ramanaya",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.gururamana.org",
   description:
     "Sri Ramanasramam, Tiruvannamalai — the ashram of Bhagavan Sri Ramana Maharshi at the foot of the holy hill Arunachala. His life and teachings, visiting the Ashram, books, chanting, talks, photographs and film.",
-  email: "ashram@gururamana.org",
-  phone: { display: "+91 4175 237200", href: "tel:+914175237200" },
+  email: contactJson.email,
+  phone: { display: contactJson.phone, href: telHref(contactJson.phone) },
 };
 
 export const contact = {
-  president: { name: "Dr Anand (Venkat S. Ramanan)", title: "President" },
-  address: ["Sri Ramanasramam P.O.", "Tiruvannamalai, Tamil Nadu 606 603", "India"],
-  phones: [
-    { label: "General", numbers: ["+91 4175 237200", "+91 4175 237400", "+91 4175 236624"] },
-    { label: "Accommodation", numbers: ["+91 4175 236624", "+91 73390 19221"] },
-    { label: "Mobile", numbers: ["+91 92449 37292"] },
-  ],
-  emails: [
-    { label: "General enquiries", address: "ashram@gururamana.org" },
-    { label: "Accommodation", address: "stay@gururamana.org" },
-    { label: "Donations", address: "donations@gururamana.org" },
-    { label: "Accounts", address: "accounts@gururamana.org" },
-    { label: "Bookstore", address: "bookstore@gururamana.org" },
-    { label: "Publications", address: "publications@gururamana.org" },
-    { label: "Saranagati newsletter", address: "saranagati@gururamana.org" },
-    { label: "Website & IT support", address: "itsupport@gururamana.org" },
-  ],
-  accommodationHours: ["7:30 am – 12:30 pm (IST)", "2:00 pm – 6:30 pm (IST)"],
+  president: contactJson.president,
+  address: contactJson.address,
+  phones: contactJson.phones,
+  emails: contactJson.emails,
+  accommodationHours: contactJson.accommodationHours,
 };
 
 /** Services that run on their own dedicated systems */

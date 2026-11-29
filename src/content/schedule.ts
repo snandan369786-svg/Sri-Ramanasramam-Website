@@ -1,39 +1,21 @@
 /** The Ashram's daily routine (from "Ashram at a Glance" and "Activities"). Times are IST. */
 export type ScheduleItem = { time: string; title: string; place?: string; guestsOnly?: boolean; until?: string };
 
-export const daily: ScheduleItem[] = [
-  { time: "05:30", title: "Ashram opens" },
-  { time: "06:00", title: "Chanting of Aksharamanamalai", place: "New Hall" },
-  { time: "06:45", title: "Chanting and milk offering to Bhagavan", place: "Samadhi Hall" },
-  { time: "07:00", title: "Breakfast", place: "Dining Hall", guestsOnly: true },
-  { time: "08:00", title: "Chanting of the Vedas", place: "Before Bhagavan’s Shrine" },
-  { time: "09:00", title: "Puja at Bhagavan’s Shrine, then at Mother’s Shrine" },
-  { time: "09:45", title: "Narayana Seva (feeding of sadhus)" },
-  { time: "11:00", title: "Mother’s Shrine and Samadhi Hall close", until: "14:00" },
-  { time: "11:30", title: "Lunch", place: "Dining Hall", guestsOnly: true },
-  { time: "14:00", title: "Shrines reopen" },
-  { time: "16:00", title: "Tea or hot milk", place: "Dining Hall", guestsOnly: true },
-  { time: "16:00", title: "Reading in Tamil", place: "Reading Hall" },
-  { time: "16:30", title: "Reading in English", place: "Reading Hall" },
-  { time: "17:00", title: "Chanting of the Vedas, then puja at both shrines", place: "Before Bhagavan’s Shrine" },
-  { time: "18:00", title: "Tamil Parayana (Monday – Saturday)" },
-  { time: "19:00", title: "Dinner", place: "Dining Hall", guestsOnly: true },
-  { time: "20:30", title: "Ashram closes" },
-];
+import scheduleJson from "@/content/editable/schedule.json";
 
-export const facilities = [
-  { name: "Ashram and shrines", hours: "5:30 am – 11:00 am · 2:00 pm – 8:30 pm" },
-  { name: "Meditation Hall", hours: "4:00 am – 12:30 pm · 2:00 pm – 9:00 pm" },
-  { name: "Bookstall", hours: "8:00 am – 11:30 am · 2:30 pm – 6:00 pm" },
-  { name: "Accommodation Office", hours: "7:30 am – 12:30 pm · 2:00 pm – 6:30 pm" },
-  { name: "Cashier / Accounts", hours: "7:30 am – 12:30 pm · 2:00 pm – 5:30 pm" },
-  { name: "Library", hours: "8:30 am – 11:00 am · 2:00 pm – 5:00 pm" },
-  { name: "Free Dispensary", hours: "8:00 am – 11:00 am (closed Sunday)" },
-  { name: "Skandashram & Virupaksha Cave", hours: "8:30 am – 4:30 pm (1.5 km climb)" },
-];
+/* Daily timings and opening hours live in src/content/editable/schedule.json,
+   which Ashram staff can change in the site editor (/keystatic). */
+export const daily: ScheduleItem[] = scheduleJson.daily.map((d) => ({
+  time: d.time,
+  title: d.title,
+  ...(d.place ? { place: d.place } : {}),
+  ...(d.guestsOnly ? { guestsOnly: true } : {}),
+  ...(d.until ? { until: d.until } : {}),
+}));
 
-export const scheduleNote =
-  "Meals are for registered guests and invitees only — please line up 10 minutes early. The schedule changes on special days such as Aradhana, Jayanti, Deepam, full moon and eclipses.";
+export const facilities: { name: string; hours: string }[] = scheduleJson.facilities;
+
+export const scheduleNote: string = scheduleJson.note;
 
 export type Festival = { name: string; when: string; months: number[]; text: string };
 

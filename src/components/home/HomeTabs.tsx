@@ -5,19 +5,13 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { ArrowRight, Play } from "lucide-react";
 import { featuredVideo, mantraAudio } from "@/content/site";
-import { festivals } from "@/content/schedule";
+import { KIND_LABEL, formatDate, relative, upcoming } from "@/lib/events";
 import { PlayVideoButton } from "@/components/video/VideoProvider";
 import { RadioPlayer } from "@/components/media/RadioPlayer";
 import { AudioPlaylist } from "@/components/media/AudioPlaylist";
 
 const TABS = ["Watch", "Festivals", "Listen"] as const;
 
-function upcoming() {
-  const m = new Date().getMonth() + 1;
-  const list = festivals.filter((f) => f.months.length);
-  const score = (f: (typeof list)[number]) => Math.min(...f.months.map((x) => (x - m + 12) % 12));
-  return [...list].sort((a, b) => score(a) - score(b)).slice(0, 4);
-}
 
 /** Tabbed panel: featured video · upcoming festivals · listen (radio + chant) */
 export function HomeTabs() {
@@ -91,11 +85,14 @@ export function HomeTabs() {
 
         <div role="tabpanel" id="panel-Festivals" aria-labelledby="tab-Festivals" hidden={tab !== 1}>
           <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {upcoming().map((f, i) => (
-              <li key={f.name} className={`rounded-3xl border p-6 ${i === 0 ? "border-gold bg-ivory" : "border-line bg-white"}`}>
-                <p className="eyebrow text-gold-ink">{f.when}</p>
-                <h3 className="mt-2 font-serif text-[1.45rem] font-semibold leading-tight text-forest-deep">{f.name}</h3>
-                <p className="mt-2 line-clamp-4 text-[0.98rem] leading-relaxed text-muted">{f.text}</p>
+            {upcoming(4).map((e, i) => (
+              <li key={e.date + e.name} className={`rounded-3xl border p-6 ${i === 0 ? "border-gold bg-ivory" : "border-line bg-white"}`}>
+                <p className="eyebrow text-gold-ink">{formatDate(e.date, { weekday: "short", day: "numeric", month: "long" })}</p>
+                <h3 className="mt-2 font-serif text-[1.45rem] font-semibold leading-tight text-forest-deep">{e.name}</h3>
+                <p className="mt-2 text-[0.98rem] text-muted">
+                  {KIND_LABEL[e.kind]}
+                  {relative(e.date) && <span className="ml-2 rounded-full bg-forest px-2 py-0.5 text-xs font-semibold text-white">{relative(e.date)}</span>}
+                </p>
               </li>
             ))}
           </ul>

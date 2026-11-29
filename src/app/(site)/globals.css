@@ -22,9 +22,9 @@
   --color-ivory: #fbf9f3; /* warm white for reading pages */
   --color-gold-pale: #f4ead2;
 
-  --font-serif: var(--font-display), "Cormorant Garamond", Georgia, serif;
-  --font-caps: var(--font-inscription), "Cinzel", "Trajan Pro", Georgia, serif;
-  --font-sans: var(--font-body), "Inter", system-ui, sans-serif;
+  --font-serif: var(--font-display), "Cormorant Garamond", var(--font-tamil-serif), Georgia, serif;
+  --font-caps: var(--font-inscription), "Cinzel", "Trajan Pro", var(--font-tamil-serif), Georgia, serif;
+  --font-sans: var(--font-body), "Inter", var(--font-tamil-sans), system-ui, sans-serif;
 }
 
 /* ── Accessibility preferences (set from the Accessibility panel) ───────── */
@@ -373,4 +373,22 @@ html[data-motion="reduce"] [data-reveal] {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* ── Tamil pages: Tamil script needs more line height and a little less size */
+.tamil {
+  line-height: 1.85;
+}
+.tamil :where(p, li) {
+  font-size: 1.06rem;
+}
+.tamil :where(h2, h3) {
+  line-height: 1.4;
+}
+/* Drop caps split Tamil letters from their vowel signs */
+.tamil .reading > p.lead:first-of-type::first-letter {
+  float: none;
+  font: inherit;
+  padding: 0;
+  color: inherit;
 }

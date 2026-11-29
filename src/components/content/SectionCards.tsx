@@ -15,7 +15,7 @@ export function SectionCards({ route }: { route: string }) {
         <span className="h-2 w-2 rotate-45 bg-current" />
       </div>
       <h2 id="explore-section" className="caps text-center text-[1.3rem] tracking-[0.16em] text-forest-deep">
-        Explore {sec.title}
+        {sec.exploreTitle ?? `Explore ${sec.title}`}
       </h2>
       <ul className="mt-8 grid gap-4 sm:grid-cols-2">
         {pages.map((p, i) => (

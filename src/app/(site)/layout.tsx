@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Cormorant_Garamond, Inter } from "next/font/google";
+import { Cinzel, Cormorant_Garamond, Inter, Noto_Sans_Tamil, Noto_Serif_Tamil } from "next/font/google";
 import { site } from "@/content/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { VideoProvider } from "@/components/video/VideoProvider";
 import { Sevaka } from "@/components/sevaka/Sevaka";
+import { NoticeBanner } from "@/components/layout/NoticeBanner";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
@@ -26,6 +27,23 @@ const body = Inter({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
+});
+
+// Tamil pages (/ta). Only downloaded when Tamil text is on the page.
+const tamilSerif = Noto_Serif_Tamil({
+  subsets: ["tamil"],
+  weight: ["400", "600"],
+  variable: "--font-tamil-serif",
+  display: "swap",
+  preload: false,
+});
+
+const tamilSans = Noto_Sans_Tamil({
+  subsets: ["tamil"],
+  weight: ["400", "600"],
+  variable: "--font-tamil-sans",
+  display: "swap",
+  preload: false,
 });
 
 const title = `${site.name} | Bhagavan Sri Ramana Maharshi`;
@@ -82,7 +100,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${display.variable} ${inscription.variable} ${body.variable}`}
+      className={`${display.variable} ${inscription.variable} ${body.variable} ${tamilSerif.variable} ${tamilSans.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -95,6 +113,7 @@ export default function RootLayout({
         />
         <VideoProvider>
           <Header />
+          <NoticeBanner />
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>

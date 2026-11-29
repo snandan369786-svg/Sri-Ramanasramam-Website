@@ -18,7 +18,7 @@ export function Festivals({ heading = "Festivals through the year" }: { heading?
         {heading}
       </h2>
       <p className="mt-3 text-muted">
-        Dates follow the Tamil calendar and change from year to year. The full calendar of this year’s dates is below.
+        Dates follow the Tamil calendar and change from year to year — this year’s exact dates are in the Ashram calendar.
       </p>
 
       {/* Year strip */}
